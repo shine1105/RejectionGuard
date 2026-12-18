@@ -1,0 +1,50 @@
+x-runtime: &runtime
+  image: rejectionguard:local
+  build:
+    context: ..
+  environment:
+    ALERTS_SYNC_ENABLED: ${ALERTS_SYNC_ENABLED:-false}
+    VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+    VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+    VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+    WATCHER_INTERVAL_HOURS: ${WATCHER_INTERVAL_HOURS:-6}
+  volumes:
+    - state:/data
+  restart: unless-stopped
+  init: true
+
+services:
+  app:
+    <<: *runtime
+    ports:
+      - '127.0.0.1:3000:3000'
+  watcher:
+    <<: *runtime
+    command: [bun, run, 'watch:serve']
+    profiles: [watcher]
+    healthcheck:
+      disable: true
+  alerts:
+    <<: *runtime
+    command: [bun, run, 'alerts:serve']
+    profiles: [alerts]
+    healthcheck:
+      disable: true
+  tls:
+    image: caddy:2-alpine
+    profiles: [tls]
+    environment:
+      RG_HOSTNAME: ${RG_HOSTNAME:-localhost}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy-config:/config
+    restart: unless-stopped
+
+volumes:
+  state:
+  certificates:
+  caddy-config:

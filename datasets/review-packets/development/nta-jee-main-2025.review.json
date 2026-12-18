@@ -1,0 +1,160 @@
+{
+  "officialSource": {
+    "id": "nta-jee-main-2025",
+    "authority": "NTA",
+    "title": "Joint Entrance Examination Main 2025 application notice",
+    "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20241028182640.pdf",
+    "publicationDate": "2024-10-28",
+    "discoveredAt": "2026-12-08T16:44:25Z",
+    "classification": "notification",
+    "pdfHash": "cb16684295a7dfcf47c06b08d81991f7f329f3e06d3e2660d98374c3ee83a5f9",
+    "split": "development"
+  },
+  "pdfHashMatchesManifest": true,
+  "independentReviewStatus": "PENDING",
+  "independentReviewer": null,
+  "independentlyReviewedOn": null,
+  "pages": [
+    {
+      "page": 1,
+      "href": "https://nta.ac.in/Download/Notice/Notice_20241028182640.pdf#page=1",
+      "sections": [],
+      "textCharacters": 0,
+      "needsScanInspection": true
+    },
+    {
+      "page": 2,
+      "href": "https://nta.ac.in/Download/Notice/Notice_20241028182640.pdf#page=2",
+      "sections": [],
+      "textCharacters": 0,
+      "needsScanInspection": true
+    }
+  ],
+  "candidateOrigin": "supplied-predictions",
+  "candidates": [
+    {
+      "rule": {
+        "id": "f5723364836939c3c3e16ccdfc0b4387b0486b82b53026e4dcbd071a637d1ea9",
+        "evidence": {
+          "sourceDocumentId": "nta-jee-main-2025",
+          "page": 1,
+          "quote": "Online Submission of Application Form 28 October 2024 to 22 November 2024 (Up to 09:00 P.M.)"
+        },
+        "verified": true,
+        "confidence": 0,
+        "reviewStatus": "pending",
+        "type": "date",
+        "event": "Application window for Session 1",
+        "date": "2024-10-28",
+        "endDate": "2024-11-22",
+        "tentative": false
+      },
+      "textLayerQuotationMatches": false,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "dd017a5c2c810997662f6dea82ea1662c526e86e822cde4805435d1082565813",
+        "evidence": {
+          "sourceDocumentId": "nta-jee-main-2025",
+          "page": 1,
+          "quote": "Last date of successful transaction of fee through 22 November 2024 (up to 11:50 P.M.)"
+        },
+        "verified": true,
+        "confidence": 0,
+        "reviewStatus": "pending",
+        "type": "date",
+        "event": "Last date of successful transaction of fee",
+        "date": "2024-11-22",
+        "time": "23:50",
+        "tentative": false
+      },
+      "textLayerQuotationMatches": false,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "78e12ef1a4ea5e218a3e95eae3bbd6210da4b1c3f49b05942c243cd237d67b84",
+        "evidence": {
+          "sourceDocumentId": "nta-jee-main-2025",
+          "page": 1,
+          "quote": "Announcement of the City of Examination By the First week of January 2025"
+        },
+        "verified": true,
+        "confidence": 0,
+        "reviewStatus": "pending",
+        "type": "date",
+        "event": "Announcement of the City of Examination",
+        "date": "2025-01-01",
+        "tentative": false
+      },
+      "textLayerQuotationMatches": false,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "aed281af5ae65dc9338416d9a1dd65ee3b51d837835ff0ad1eeeabfd12bf9b73",
+        "evidence": {
+          "sourceDocumentId": "nta-jee-main-2025",
+          "page": 1,
+          "quote": "Downloading Admit Cards from the NTA website 03 days before the actual date of the Examination"
+        },
+        "verified": true,
+        "confidence": 0,
+        "reviewStatus": "pending",
+        "type": "date",
+        "event": "Downloading Admit Cards",
+        "date": "2025-01-20",
+        "tentative": false
+      },
+      "textLayerQuotationMatches": false,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "1eb04b4bddcf53fae639d58299cb31a3ad9fc2bb654095997efcfda9b2ab2b56",
+        "evidence": {
+          "sourceDocumentId": "nta-jee-main-2025",
+          "page": 1,
+          "quote": "Date(s) of Examination Between 22 January to 31 January 2025"
+        },
+        "verified": true,
+        "confidence": 0,
+        "reviewStatus": "pending",
+        "type": "date",
+        "event": "Date(s) of Examination",
+        "date": "2025-01-22",
+        "endDate": "2025-01-31",
+        "tentative": false
+      },
+      "textLayerQuotationMatches": false,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "a964ee3c0b895d63598443d166a6c470f030bc7f1f063f78d9ae545e81d326a3",
+        "evidence": {
+          "sourceDocumentId": "nta-jee-main-2025",
+          "page": 1,
+          "quote": "Declaration of Result on the NTA website By 12 February 2025"
+        },
+        "verified": true,
+        "confidence": 0,
+        "reviewStatus": "pending",
+        "type": "date",
+        "event": "Declaration of Result",
+        "date": "2025-02-12",
+        "tentative": false
+      },
+      "textLayerQuotationMatches": false,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    }
+  ],
+  "reviewerAddedRules": []
+}

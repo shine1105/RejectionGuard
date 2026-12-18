@@ -1,0 +1,40 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.2.18
+      - run: bun install --frozen-lockfile
+      - run: bun run format:check
+      - run: bun run lint
+      - run: bun run typecheck
+      - run: bun run db:migrate
+      - run: bun run benchmark:smoke
+      - run: bun run build
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build runtime and verify isolation
+        run: |
+          docker build -t rejectionguard:ci .
+          docker run --rm --entrypoint sh rejectionguard:ci -c 'test "$(id -u)" != 0'
+          docker run --rm rejectionguard:ci bun run db:migrate
+          docker run --rm -d --name rejectionguard-ci -p 127.0.0.1:4174:3000 rejectionguard:ci
+          trap 'docker stop rejectionguard-ci' EXIT
+          curl --fail --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:4174/health
+          curl --fail --silent http://127.0.0.1:4174/ -o /dev/null
+          curl --fail --silent http://127.0.0.1:4174/api/v1/exams -o /dev/null
+          curl --fail --silent http://127.0.0.1:4174/local-runtime/ocr/eng.traineddata.gz -o /dev/null
+          test "$(curl --silent -o /dev/null -w '%{http_code}' http://127.0.0.1:4174/api/v1/alerts/preferences)" = 403

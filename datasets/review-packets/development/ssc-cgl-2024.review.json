@@ -1,0 +1,1023 @@
+{
+  "officialSource": {
+    "id": "ssc-cgl-2024",
+    "authority": "SSC",
+    "title": "Combined Graduate Level Examination 2024",
+    "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf",
+    "publicationDate": "2024-06-24",
+    "discoveredAt": "2026-12-08T16:44:25Z",
+    "classification": "notification",
+    "pdfHash": "65e450bb797be7975c8ef2fba6f51d5ba6d58aa5121b4d6aaaff363cfd4000a5",
+    "split": "development"
+  },
+  "pdfHashMatchesManifest": true,
+  "independentReviewStatus": "PENDING",
+  "independentReviewer": null,
+  "independentlyReviewedOn": null,
+  "pages": [
+    {
+      "page": 1,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=1",
+      "sections": ["dates"],
+      "textCharacters": 1594,
+      "needsScanInspection": false
+    },
+    {
+      "page": 2,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=2",
+      "sections": ["age"],
+      "textCharacters": 2148,
+      "needsScanInspection": false
+    },
+    {
+      "page": 3,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=3",
+      "sections": [],
+      "textCharacters": 2930,
+      "needsScanInspection": false
+    },
+    {
+      "page": 4,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=4",
+      "sections": ["age", "documents"],
+      "textCharacters": 2706,
+      "needsScanInspection": false
+    },
+    {
+      "page": 5,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=5",
+      "sections": ["age"],
+      "textCharacters": 1389,
+      "needsScanInspection": false
+    },
+    {
+      "page": 6,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=6",
+      "sections": ["age", "documents"],
+      "textCharacters": 2553,
+      "needsScanInspection": false
+    },
+    {
+      "page": 7,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=7",
+      "sections": ["documents"],
+      "textCharacters": 2148,
+      "needsScanInspection": false
+    },
+    {
+      "page": 8,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=8",
+      "sections": ["documents"],
+      "textCharacters": 3511,
+      "needsScanInspection": false
+    },
+    {
+      "page": 9,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=9",
+      "sections": ["documents"],
+      "textCharacters": 3137,
+      "needsScanInspection": false
+    },
+    {
+      "page": 10,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=10",
+      "sections": ["qualification"],
+      "textCharacters": 3116,
+      "needsScanInspection": false
+    },
+    {
+      "page": 11,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=11",
+      "sections": ["qualification", "documents"],
+      "textCharacters": 2785,
+      "needsScanInspection": false
+    },
+    {
+      "page": 12,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=12",
+      "sections": ["qualification", "documents", "images"],
+      "textCharacters": 3248,
+      "needsScanInspection": false
+    },
+    {
+      "page": 13,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=13",
+      "sections": ["dates", "images", "fees"],
+      "textCharacters": 2942,
+      "needsScanInspection": false
+    },
+    {
+      "page": 14,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=14",
+      "sections": [],
+      "textCharacters": 2949,
+      "needsScanInspection": false
+    },
+    {
+      "page": 15,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=15",
+      "sections": [],
+      "textCharacters": 2663,
+      "needsScanInspection": false
+    },
+    {
+      "page": 16,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=16",
+      "sections": [],
+      "textCharacters": 2026,
+      "needsScanInspection": false
+    },
+    {
+      "page": 17,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=17",
+      "sections": [],
+      "textCharacters": 2796,
+      "needsScanInspection": false
+    },
+    {
+      "page": 18,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=18",
+      "sections": [],
+      "textCharacters": 1800,
+      "needsScanInspection": false
+    },
+    {
+      "page": 19,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=19",
+      "sections": [],
+      "textCharacters": 1216,
+      "needsScanInspection": false
+    },
+    {
+      "page": 20,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=20",
+      "sections": [],
+      "textCharacters": 2263,
+      "needsScanInspection": false
+    },
+    {
+      "page": 21,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=21",
+      "sections": ["documents"],
+      "textCharacters": 2972,
+      "needsScanInspection": false
+    },
+    {
+      "page": 22,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=22",
+      "sections": [],
+      "textCharacters": 3351,
+      "needsScanInspection": false
+    },
+    {
+      "page": 23,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=23",
+      "sections": ["qualification"],
+      "textCharacters": 2600,
+      "needsScanInspection": false
+    },
+    {
+      "page": 24,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=24",
+      "sections": [],
+      "textCharacters": 2631,
+      "needsScanInspection": false
+    },
+    {
+      "page": 25,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=25",
+      "sections": [],
+      "textCharacters": 2698,
+      "needsScanInspection": false
+    },
+    {
+      "page": 26,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=26",
+      "sections": ["age", "qualification", "documents"],
+      "textCharacters": 3271,
+      "needsScanInspection": false
+    },
+    {
+      "page": 27,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=27",
+      "sections": ["age", "documents", "images"],
+      "textCharacters": 2740,
+      "needsScanInspection": false
+    },
+    {
+      "page": 28,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=28",
+      "sections": [],
+      "textCharacters": 3492,
+      "needsScanInspection": false
+    },
+    {
+      "page": 29,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=29",
+      "sections": ["qualification", "documents", "images"],
+      "textCharacters": 2283,
+      "needsScanInspection": false
+    },
+    {
+      "page": 30,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=30",
+      "sections": ["documents", "images"],
+      "textCharacters": 2236,
+      "needsScanInspection": false
+    },
+    {
+      "page": 31,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=31",
+      "sections": [],
+      "textCharacters": 3297,
+      "needsScanInspection": false
+    },
+    {
+      "page": 32,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=32",
+      "sections": [],
+      "textCharacters": 3403,
+      "needsScanInspection": false
+    },
+    {
+      "page": 33,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=33",
+      "sections": ["age"],
+      "textCharacters": 3374,
+      "needsScanInspection": false
+    },
+    {
+      "page": 34,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=34",
+      "sections": ["age", "documents"],
+      "textCharacters": 2153,
+      "needsScanInspection": false
+    },
+    {
+      "page": 35,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=35",
+      "sections": [],
+      "textCharacters": 1615,
+      "needsScanInspection": false
+    },
+    {
+      "page": 36,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=36",
+      "sections": ["age", "qualification"],
+      "textCharacters": 3068,
+      "needsScanInspection": false
+    },
+    {
+      "page": 37,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=37",
+      "sections": ["qualification", "dates", "documents"],
+      "textCharacters": 2979,
+      "needsScanInspection": false
+    },
+    {
+      "page": 38,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=38",
+      "sections": ["age", "documents", "images", "fees"],
+      "textCharacters": 3326,
+      "needsScanInspection": false
+    },
+    {
+      "page": 39,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=39",
+      "sections": ["images"],
+      "textCharacters": 2331,
+      "needsScanInspection": false
+    },
+    {
+      "page": 40,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=40",
+      "sections": ["age", "documents", "images"],
+      "textCharacters": 3281,
+      "needsScanInspection": false
+    },
+    {
+      "page": 41,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=41",
+      "sections": ["images"],
+      "textCharacters": 1758,
+      "needsScanInspection": false
+    },
+    {
+      "page": 42,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=42",
+      "sections": ["documents", "images"],
+      "textCharacters": 986,
+      "needsScanInspection": false
+    },
+    {
+      "page": 43,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=43",
+      "sections": ["documents", "images"],
+      "textCharacters": 1780,
+      "needsScanInspection": false
+    },
+    {
+      "page": 44,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=44",
+      "sections": ["images"],
+      "textCharacters": 1004,
+      "needsScanInspection": false
+    },
+    {
+      "page": 45,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=45",
+      "sections": ["qualification", "documents", "images"],
+      "textCharacters": 1315,
+      "needsScanInspection": false
+    },
+    {
+      "page": 46,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=46",
+      "sections": ["age", "documents"],
+      "textCharacters": 2028,
+      "needsScanInspection": false
+    },
+    {
+      "page": 47,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=47",
+      "sections": ["age", "qualification", "documents"],
+      "textCharacters": 2669,
+      "needsScanInspection": false
+    },
+    {
+      "page": 48,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=48",
+      "sections": ["documents"],
+      "textCharacters": 1694,
+      "needsScanInspection": false
+    },
+    {
+      "page": 49,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=49",
+      "sections": [],
+      "textCharacters": 490,
+      "needsScanInspection": false
+    },
+    {
+      "page": 50,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=50",
+      "sections": ["age"],
+      "textCharacters": 223,
+      "needsScanInspection": false
+    },
+    {
+      "page": 51,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=51",
+      "sections": [],
+      "textCharacters": 493,
+      "needsScanInspection": false
+    },
+    {
+      "page": 52,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=52",
+      "sections": [],
+      "textCharacters": 563,
+      "needsScanInspection": false
+    },
+    {
+      "page": 53,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=53",
+      "sections": [],
+      "textCharacters": 588,
+      "needsScanInspection": false
+    },
+    {
+      "page": 54,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=54",
+      "sections": [],
+      "textCharacters": 205,
+      "needsScanInspection": false
+    },
+    {
+      "page": 55,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=55",
+      "sections": [],
+      "textCharacters": 767,
+      "needsScanInspection": false
+    },
+    {
+      "page": 56,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=56",
+      "sections": [],
+      "textCharacters": 245,
+      "needsScanInspection": false
+    },
+    {
+      "page": 57,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=57",
+      "sections": ["qualification", "images"],
+      "textCharacters": 2535,
+      "needsScanInspection": false
+    },
+    {
+      "page": 58,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=58",
+      "sections": ["qualification", "documents"],
+      "textCharacters": 2926,
+      "needsScanInspection": false
+    },
+    {
+      "page": 59,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=59",
+      "sections": ["images"],
+      "textCharacters": 2302,
+      "needsScanInspection": false
+    },
+    {
+      "page": 60,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=60",
+      "sections": [],
+      "textCharacters": 82,
+      "needsScanInspection": false
+    },
+    {
+      "page": 61,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=61",
+      "sections": [],
+      "textCharacters": 40,
+      "needsScanInspection": false
+    },
+    {
+      "page": 62,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=62",
+      "sections": [],
+      "textCharacters": 74,
+      "needsScanInspection": false
+    },
+    {
+      "page": 63,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=63",
+      "sections": [],
+      "textCharacters": 48,
+      "needsScanInspection": false
+    },
+    {
+      "page": 64,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=64",
+      "sections": [],
+      "textCharacters": 44,
+      "needsScanInspection": false
+    },
+    {
+      "page": 65,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=65",
+      "sections": [],
+      "textCharacters": 38,
+      "needsScanInspection": false
+    },
+    {
+      "page": 66,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=66",
+      "sections": [],
+      "textCharacters": 20,
+      "needsScanInspection": true
+    },
+    {
+      "page": 67,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=67",
+      "sections": [],
+      "textCharacters": 20,
+      "needsScanInspection": true
+    },
+    {
+      "page": 68,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=68",
+      "sections": [],
+      "textCharacters": 20,
+      "needsScanInspection": true
+    },
+    {
+      "page": 69,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=69",
+      "sections": [],
+      "textCharacters": 37,
+      "needsScanInspection": false
+    },
+    {
+      "page": 70,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=70",
+      "sections": [],
+      "textCharacters": 1270,
+      "needsScanInspection": false
+    },
+    {
+      "page": 71,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=71",
+      "sections": [],
+      "textCharacters": 702,
+      "needsScanInspection": false
+    },
+    {
+      "page": 72,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=72",
+      "sections": [],
+      "textCharacters": 587,
+      "needsScanInspection": false
+    },
+    {
+      "page": 73,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=73",
+      "sections": [],
+      "textCharacters": 815,
+      "needsScanInspection": false
+    },
+    {
+      "page": 74,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=74",
+      "sections": [],
+      "textCharacters": 540,
+      "needsScanInspection": false
+    },
+    {
+      "page": 75,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=75",
+      "sections": [],
+      "textCharacters": 1010,
+      "needsScanInspection": false
+    },
+    {
+      "page": 76,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=76",
+      "sections": [],
+      "textCharacters": 886,
+      "needsScanInspection": false
+    },
+    {
+      "page": 77,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=77",
+      "sections": [],
+      "textCharacters": 631,
+      "needsScanInspection": false
+    },
+    {
+      "page": 78,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=78",
+      "sections": [],
+      "textCharacters": 620,
+      "needsScanInspection": false
+    },
+    {
+      "page": 79,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=79",
+      "sections": [],
+      "textCharacters": 783,
+      "needsScanInspection": false
+    },
+    {
+      "page": 80,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=80",
+      "sections": [],
+      "textCharacters": 772,
+      "needsScanInspection": false
+    },
+    {
+      "page": 81,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=81",
+      "sections": [],
+      "textCharacters": 570,
+      "needsScanInspection": false
+    },
+    {
+      "page": 82,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=82",
+      "sections": [],
+      "textCharacters": 760,
+      "needsScanInspection": false
+    },
+    {
+      "page": 83,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=83",
+      "sections": [],
+      "textCharacters": 890,
+      "needsScanInspection": false
+    },
+    {
+      "page": 84,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=84",
+      "sections": [],
+      "textCharacters": 563,
+      "needsScanInspection": false
+    },
+    {
+      "page": 85,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=85",
+      "sections": [],
+      "textCharacters": 845,
+      "needsScanInspection": false
+    },
+    {
+      "page": 86,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=86",
+      "sections": [],
+      "textCharacters": 593,
+      "needsScanInspection": false
+    },
+    {
+      "page": 87,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=87",
+      "sections": [],
+      "textCharacters": 768,
+      "needsScanInspection": false
+    },
+    {
+      "page": 88,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=88",
+      "sections": [],
+      "textCharacters": 678,
+      "needsScanInspection": false
+    },
+    {
+      "page": 89,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=89",
+      "sections": [],
+      "textCharacters": 1083,
+      "needsScanInspection": false
+    },
+    {
+      "page": 90,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=90",
+      "sections": ["documents", "images"],
+      "textCharacters": 711,
+      "needsScanInspection": false
+    },
+    {
+      "page": 91,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=91",
+      "sections": ["documents", "images"],
+      "textCharacters": 458,
+      "needsScanInspection": false
+    },
+    {
+      "page": 92,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=92",
+      "sections": ["images"],
+      "textCharacters": 1911,
+      "needsScanInspection": false
+    },
+    {
+      "page": 93,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=93",
+      "sections": ["documents", "images"],
+      "textCharacters": 3007,
+      "needsScanInspection": false
+    },
+    {
+      "page": 94,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=94",
+      "sections": ["documents", "images"],
+      "textCharacters": 1952,
+      "needsScanInspection": false
+    },
+    {
+      "page": 95,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=95",
+      "sections": ["documents"],
+      "textCharacters": 661,
+      "needsScanInspection": false
+    },
+    {
+      "page": 96,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=96",
+      "sections": ["documents"],
+      "textCharacters": 1668,
+      "needsScanInspection": false
+    },
+    {
+      "page": 97,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=97",
+      "sections": ["documents", "images"],
+      "textCharacters": 1460,
+      "needsScanInspection": false
+    },
+    {
+      "page": 98,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=98",
+      "sections": ["images"],
+      "textCharacters": 574,
+      "needsScanInspection": false
+    },
+    {
+      "page": 99,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=99",
+      "sections": ["age", "documents", "images"],
+      "textCharacters": 1607,
+      "needsScanInspection": false
+    },
+    {
+      "page": 100,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=100",
+      "sections": ["age", "documents", "images"],
+      "textCharacters": 1336,
+      "needsScanInspection": false
+    },
+    {
+      "page": 101,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=101",
+      "sections": [],
+      "textCharacters": 909,
+      "needsScanInspection": false
+    },
+    {
+      "page": 102,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=102",
+      "sections": ["documents", "images"],
+      "textCharacters": 672,
+      "needsScanInspection": false
+    },
+    {
+      "page": 103,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=103",
+      "sections": ["age", "documents", "images"],
+      "textCharacters": 1337,
+      "needsScanInspection": false
+    },
+    {
+      "page": 104,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=104",
+      "sections": ["documents"],
+      "textCharacters": 802,
+      "needsScanInspection": false
+    },
+    {
+      "page": 105,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=105",
+      "sections": ["documents", "images"],
+      "textCharacters": 853,
+      "needsScanInspection": false
+    },
+    {
+      "page": 106,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=106",
+      "sections": ["documents", "images"],
+      "textCharacters": 1106,
+      "needsScanInspection": false
+    },
+    {
+      "page": 107,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=107",
+      "sections": [],
+      "textCharacters": 1550,
+      "needsScanInspection": false
+    },
+    {
+      "page": 108,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=108",
+      "sections": [],
+      "textCharacters": 1297,
+      "needsScanInspection": false
+    },
+    {
+      "page": 109,
+      "href": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf#page=109",
+      "sections": [],
+      "textCharacters": 1132,
+      "needsScanInspection": false
+    }
+  ],
+  "candidateOrigin": "archived-development-reference",
+  "candidates": [
+    {
+      "rule": {
+        "id": "age-auditor-cag",
+        "evidence": {
+          "sourceDocumentId": "ssc-cgl-2024",
+          "page": 5,
+          "section": "5.1(i) · posts assigned the 18–27 range on page 3",
+          "quote": "02-08-1997"
+        },
+        "verified": true,
+        "confidence": 1,
+        "reviewStatus": "pending",
+        "type": "age",
+        "postCode": "auditor-cag",
+        "cutoffDate": "2024-08-01",
+        "dobNotBefore": "1997-08-02",
+        "dobNotAfter": "2006-08-01"
+      },
+      "textLayerQuotationMatches": true,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "age-accountant-cag",
+        "evidence": {
+          "sourceDocumentId": "ssc-cgl-2024",
+          "page": 5,
+          "section": "5.1(i) · posts assigned the 18–27 range on page 3",
+          "quote": "02-08-1997"
+        },
+        "verified": true,
+        "confidence": 1,
+        "reviewStatus": "pending",
+        "type": "age",
+        "postCode": "accountant-cag",
+        "cutoffDate": "2024-08-01",
+        "dobNotBefore": "1997-08-02",
+        "dobNotAfter": "2006-08-01"
+      },
+      "textLayerQuotationMatches": true,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "relaxation-sc",
+        "evidence": {
+          "sourceDocumentId": "ssc-cgl-2024",
+          "page": 5,
+          "section": "5.2",
+          "quote": "5 years"
+        },
+        "verified": true,
+        "confidence": 1,
+        "reviewStatus": "pending",
+        "type": "relaxation",
+        "category": "sc",
+        "years": 5,
+        "conditions": ["Confirm entitlement to the published age relaxation"]
+      },
+      "textLayerQuotationMatches": true,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "relaxation-st",
+        "evidence": {
+          "sourceDocumentId": "ssc-cgl-2024",
+          "page": 5,
+          "section": "5.2",
+          "quote": "5 years"
+        },
+        "verified": true,
+        "confidence": 1,
+        "reviewStatus": "pending",
+        "type": "relaxation",
+        "category": "st",
+        "years": 5,
+        "conditions": ["Confirm entitlement to the published age relaxation"]
+      },
+      "textLayerQuotationMatches": true,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "relaxation-obc",
+        "evidence": {
+          "sourceDocumentId": "ssc-cgl-2024",
+          "page": 5,
+          "section": "5.2",
+          "quote": "3 years"
+        },
+        "verified": true,
+        "confidence": 1,
+        "reviewStatus": "pending",
+        "type": "relaxation",
+        "category": "obc",
+        "years": 3,
+        "conditions": ["Confirm entitlement to the published age relaxation"]
+      },
+      "textLayerQuotationMatches": true,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "degree",
+        "evidence": {
+          "sourceDocumentId": "ssc-cgl-2024",
+          "page": 11,
+          "section": "8.4–8.5",
+          "quote": "Bachelor’s Degree from a recognized University or equivalent."
+        },
+        "verified": true,
+        "confidence": 1,
+        "reviewStatus": "pending",
+        "type": "qualification",
+        "level": "bachelor",
+        "completedBy": "2024-08-01",
+        "equivalenceAllowed": true,
+        "resultAwaitedAllowed": false
+      },
+      "textLayerQuotationMatches": true,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "deadline",
+        "evidence": {
+          "sourceDocumentId": "ssc-cgl-2024",
+          "page": 1,
+          "section": "Application schedule",
+          "quote": "24-07-2024 (23:00)"
+        },
+        "verified": true,
+        "confidence": 1,
+        "reviewStatus": "pending",
+        "type": "date",
+        "event": "Application deadline",
+        "date": "2024-07-24",
+        "time": "23:00",
+        "timezone": "Asia/Kolkata",
+        "tentative": false
+      },
+      "textLayerQuotationMatches": true,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "dob-identity",
+        "evidence": {
+          "sourceDocumentId": "ssc-cgl-2024",
+          "page": 6,
+          "section": "5.3",
+          "quote": "Matriculation/Secondary Examination Certificate"
+        },
+        "verified": true,
+        "confidence": 1,
+        "reviewStatus": "pending",
+        "type": "identity",
+        "requirement": "Match application date of birth to the matriculation certificate.",
+        "matchAgainst": "matriculation",
+        "requiredFields": ["dateOfBirth"]
+      },
+      "textLayerQuotationMatches": true,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "name-identity",
+        "evidence": {
+          "sourceDocumentId": "ssc-cgl-2024",
+          "page": 47,
+          "section": "Annexure III · 5(d)",
+          "quote": "Fill in your name"
+        },
+        "verified": true,
+        "confidence": 1,
+        "reviewStatus": "pending",
+        "type": "identity",
+        "requirement": "Compare the registration name to the matriculation certificate.",
+        "matchAgainst": "matriculation",
+        "requiredFields": ["name"],
+        "comparison": "consistency"
+      },
+      "textLayerQuotationMatches": true,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "signature",
+        "evidence": {
+          "sourceDocumentId": "ssc-cgl-2024",
+          "page": 13,
+          "section": "9.6",
+          "quote": "JPEG/JPG format"
+        },
+        "verified": true,
+        "confidence": 1,
+        "reviewStatus": "pending",
+        "type": "image",
+        "kind": "signature",
+        "formats": ["JPEG"],
+        "minKB": 10,
+        "maxKB": 20
+      },
+      "textLayerQuotationMatches": true,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    },
+    {
+      "rule": {
+        "id": "live-photo",
+        "evidence": {
+          "sourceDocumentId": "ssc-cgl-2024",
+          "page": 12,
+          "section": "9.3",
+          "quote": "capture a photograph"
+        },
+        "verified": true,
+        "confidence": 1,
+        "reviewStatus": "pending",
+        "type": "unsupported",
+        "reason": "unsupported",
+        "requirement": "Use the Commission’s live photo capture and confirm the framing and appearance requirements in the notice."
+      },
+      "textLayerQuotationMatches": true,
+      "reviewerExpectedRule": null,
+      "reviewerDecision": "PENDING"
+    }
+  ],
+  "reviewerAddedRules": []
+}

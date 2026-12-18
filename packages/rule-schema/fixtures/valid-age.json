@@ -1,0 +1,16 @@
+{
+  "id": "sample-age",
+  "postCode": "SAMPLE",
+  "type": "age",
+  "minAge": 18,
+  "maxAge": 30,
+  "cutoffDate": "2027-01-01",
+  "evidence": {
+    "sourceDocumentId": "synthetic-notice",
+    "page": 3,
+    "quote": "Sample requirement: applicants must be aged 18 to 30 on 1 January 2027."
+  },
+  "verified": false,
+  "confidence": 0.8,
+  "reviewStatus": "pending"
+}

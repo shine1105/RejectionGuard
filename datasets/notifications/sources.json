@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "ssc-cgl-2024",
+      "authority": "SSC",
+      "title": "Combined Graduate Level Examination 2024",
+      "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CGLE_2024_06_24.pdf",
+      "publicationDate": "2024-06-24",
+      "discoveredAt": "2026-12-08T16:44:25Z",
+      "classification": "notification",
+      "pdfHash": "65e450bb797be7975c8ef2fba6f51d5ba6d58aa5121b4d6aaaff363cfd4000a5",
+      "split": "development"
+    },
+    {
+      "id": "ssc-steno-2025",
+      "authority": "SSC",
+      "title": "Stenographer Grade C and D Examination 2025",
+      "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_steno_2025.pdf?mode=light",
+      "publicationDate": "2025-06-06",
+      "discoveredAt": "2026-12-08T16:44:25Z",
+      "classification": "notification",
+      "pdfHash": "bca8d18df4c8bbba72c6ec6085b96ea35c034a4ef921824a9e695e790087e7ef",
+      "split": "held-out"
+    },
+    {
+      "id": "ibps-po-xvi",
+      "authority": "IBPS",
+      "title": "Probationary Officers and Management Trainees XVI",
+      "sourceUrl": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+      "publicationDate": "2026-07-01",
+      "discoveredAt": "2026-12-08T16:44:25Z",
+      "classification": "notification",
+      "pdfHash": "9379acfcad5750585ead182b5b0660fde89b324a8a2fa79dce9a9a9e69f73ebe",
+      "split": "development"
+    },
+    {
+      "id": "ibps-spl-xvi",
+      "authority": "IBPS",
+      "title": "Specialist Officers XVI",
+      "sourceUrl": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf",
+      "publicationDate": "2026-07-01",
+      "discoveredAt": "2026-12-08T16:44:25Z",
+      "classification": "notification",
+      "pdfHash": "2293242c12b406cdee2e6c47693048a77bfdb2980606cf8a3e66e7e3d72154bd",
+      "split": "development"
+    },
+    {
+      "id": "upsc-cds-i-2027",
+      "authority": "UPSC",
+      "title": "Combined Defence Services Examination I 2027",
+      "sourceUrl": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf",
+      "publicationDate": "2026-12-02",
+      "discoveredAt": "2026-12-08T16:44:25Z",
+      "classification": "notification",
+      "pdfHash": "aff81357a540bfbc4d59fdc4fe1fc32a99929e3571dced0285cfa20a98b1c4f6",
+      "split": "held-out"
+    },
+    {
+      "id": "upsc-nda-i-2027",
+      "authority": "UPSC",
+      "title": "National Defence Academy and Naval Academy Examination I 2027",
+      "sourceUrl": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf",
+      "publicationDate": "2026-12-02",
+      "discoveredAt": "2026-12-08T16:44:25Z",
+      "classification": "notification",
+      "pdfHash": "6afd06e833c9482eb091cbf9aa856410db8a34d7bb9c78dba4daf3c6b6324698",
+      "split": "held-out"
+    },
+    {
+      "id": "tnpsc-group-i-2024",
+      "authority": "TNPSC",
+      "title": "Combined Civil Services Examination I Group I 2024",
+      "sourceUrl": "https://tnpsc.gov.in/Document/english/04_2024_GRP1_ENG_.pdf",
+      "publicationDate": "2024-03-28",
+      "discoveredAt": "2026-12-08T16:44:25Z",
+      "classification": "notification",
+      "pdfHash": "dc4fa1cb482aafcafa800017c4e626c067d375ac2ffcbb7a92b641c8916f07cd",
+      "split": "development"
+    },
+    {
+      "id": "tnpsc-group-iv-2024",
+      "authority": "TNPSC",
+      "title": "Combined Civil Services Examination IV Group IV 2024",
+      "sourceUrl": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf",
+      "publicationDate": "2024-01-30",
+      "discoveredAt": "2026-12-08T16:44:25Z",
+      "classification": "notification",
+      "pdfHash": "899835eb1d6913562e02f1f1ca758d8b249e4fee6dcec8834383b1fe8bd71685",
+      "split": "held-out"
+    },
+    {
+      "id": "nta-jee-main-2025",
+      "authority": "NTA",
+      "title": "Joint Entrance Examination Main 2025 application notice",
+      "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20241028182640.pdf",
+      "publicationDate": "2024-10-28",
+      "discoveredAt": "2026-12-08T16:44:25Z",
+      "classification": "notification",
+      "pdfHash": "cb16684295a7dfcf47c06b08d81991f7f329f3e06d3e2660d98374c3ee83a5f9",
+      "split": "development"
+    },
+    {
+      "id": "nta-cuet-pg-2025",
+      "authority": "NTA",
+      "title": "Common University Entrance Test PG 2025 application notice",
+      "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20250103091635.pdf",
+      "publicationDate": "2025-01-02",
+      "discoveredAt": "2026-12-08T16:44:25Z",
+      "classification": "notification",
+      "pdfHash": "619b0ec23373f2792542e8731f1a30281c514b2482274a6f0e85bd383259bfa4",
+      "split": "held-out"
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "officialSource": {
+    "id": "ibps-spl-xvi",
+    "authority": "IBPS",
+    "title": "Specialist Officers XVI",
+    "sourceUrl": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf",
+    "publicationDate": "2026-07-01",
+    "discoveredAt": "2026-12-08T16:44:25Z",
+    "classification": "notification",
+    "pdfHash": "2293242c12b406cdee2e6c47693048a77bfdb2980606cf8a3e66e7e3d72154bd",
+    "split": "development"
+  },
+  "pdfHashMatchesManifest": true,
+  "independentReviewStatus": "PENDING",
+  "independentReviewer": null,
+  "independentlyReviewedOn": null,
+  "pages": [
+    {
+      "page": 1,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=1",
+      "sections": ["fees"],
+      "textCharacters": 1656,
+      "needsScanInspection": false
+    },
+    {
+      "page": 2,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=2",
+      "sections": ["qualification", "fees"],
+      "textCharacters": 1523,
+      "needsScanInspection": false
+    },
+    {
+      "page": 3,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=3",
+      "sections": ["documents"],
+      "textCharacters": 1215,
+      "needsScanInspection": false
+    },
+    {
+      "page": 4,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=4",
+      "sections": ["fees"],
+      "textCharacters": 3285,
+      "needsScanInspection": false
+    },
+    {
+      "page": 5,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=5",
+      "sections": [],
+      "textCharacters": 2479,
+      "needsScanInspection": false
+    },
+    {
+      "page": 6,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=6",
+      "sections": ["age", "documents"],
+      "textCharacters": 2249,
+      "needsScanInspection": false
+    },
+    {
+      "page": 7,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=7",
+      "sections": ["age", "documents"],
+      "textCharacters": 3233,
+      "needsScanInspection": false
+    },
+    {
+      "page": 8,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=8",
+      "sections": [],
+      "textCharacters": 2128,
+      "needsScanInspection": false
+    },
+    {
+      "page": 9,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=9",
+      "sections": [],
+      "textCharacters": 2677,
+      "needsScanInspection": false
+    },
+    {
+      "page": 10,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=10",
+      "sections": ["documents"],
+      "textCharacters": 3500,
+      "needsScanInspection": false
+    },
+    {
+      "page": 11,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=11",
+      "sections": [],
+      "textCharacters": 3470,
+      "needsScanInspection": false
+    },
+    {
+      "page": 12,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=12",
+      "sections": ["documents"],
+      "textCharacters": 2542,
+      "needsScanInspection": false
+    },
+    {
+      "page": 13,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=13",
+      "sections": ["qualification", "documents"],
+      "textCharacters": 3323,
+      "needsScanInspection": false
+    },
+    {
+      "page": 14,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=14",
+      "sections": ["qualification", "documents"],
+      "textCharacters": 2819,
+      "needsScanInspection": false
+    },
+    {
+      "page": 15,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=15",
+      "sections": ["documents", "fees"],
+      "textCharacters": 2164,
+      "needsScanInspection": false
+    },
+    {
+      "page": 16,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=16",
+      "sections": [],
+      "textCharacters": 1822,
+      "needsScanInspection": false
+    },
+    {
+      "page": 17,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=17",
+      "sections": [],
+      "textCharacters": 1383,
+      "needsScanInspection": false
+    },
+    {
+      "page": 18,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=18",
+      "sections": [],
+      "textCharacters": 2838,
+      "needsScanInspection": false
+    },
+    {
+      "page": 19,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=19",
+      "sections": [],
+      "textCharacters": 2615,
+      "needsScanInspection": false
+    },
+    {
+      "page": 20,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=20",
+      "sections": ["age", "qualification", "documents"],
+      "textCharacters": 2925,
+      "needsScanInspection": false
+    },
+    {
+      "page": 21,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=21",
+      "sections": ["qualification", "documents"],
+      "textCharacters": 3711,
+      "needsScanInspection": false
+    },
+    {
+      "page": 22,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=22",
+      "sections": ["documents"],
+      "textCharacters": 3414,
+      "needsScanInspection": false
+    },
+    {
+      "page": 23,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=23",
+      "sections": ["age", "documents"],
+      "textCharacters": 3905,
+      "needsScanInspection": false
+    },
+    {
+      "page": 24,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=24",
+      "sections": ["documents", "images"],
+      "textCharacters": 2938,
+      "needsScanInspection": false
+    },
+    {
+      "page": 25,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=25",
+      "sections": ["images"],
+      "textCharacters": 3094,
+      "needsScanInspection": false
+    },
+    {
+      "page": 26,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=26",
+      "sections": ["images", "fees"],
+      "textCharacters": 2426,
+      "needsScanInspection": false
+    },
+    {
+      "page": 27,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=27",
+      "sections": ["age", "qualification", "documents", "images", "fees"],
+      "textCharacters": 2876,
+      "needsScanInspection": false
+    },
+    {
+      "page": 28,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=28",
+      "sections": ["documents", "fees"],
+      "textCharacters": 3205,
+      "needsScanInspection": false
+    },
+    {
+      "page": 29,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=29",
+      "sections": ["dates", "documents", "images"],
+      "textCharacters": 3454,
+      "needsScanInspection": false
+    },
+    {
+      "page": 30,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=30",
+      "sections": [],
+      "textCharacters": 3477,
+      "needsScanInspection": false
+    },
+    {
+      "page": 31,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=31",
+      "sections": ["documents", "images"],
+      "textCharacters": 3687,
+      "needsScanInspection": false
+    },
+    {
+      "page": 32,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=32",
+      "sections": ["documents", "images", "fees"],
+      "textCharacters": 3636,
+      "needsScanInspection": false
+    },
+    {
+      "page": 33,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=33",
+      "sections": [],
+      "textCharacters": 3668,
+      "needsScanInspection": false
+    },
+    {
+      "page": 34,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=34",
+      "sections": [],
+      "textCharacters": 2654,
+      "needsScanInspection": false
+    },
+    {
+      "page": 35,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=35",
+      "sections": [],
+      "textCharacters": 2709,
+      "needsScanInspection": false
+    },
+    {
+      "page": 36,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=36",
+      "sections": [],
+      "textCharacters": 2152,
+      "needsScanInspection": false
+    },
+    {
+      "page": 37,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=37",
+      "sections": ["age", "images"],
+      "textCharacters": 3344,
+      "needsScanInspection": false
+    },
+    {
+      "page": 38,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=38",
+      "sections": [],
+      "textCharacters": 1176,
+      "needsScanInspection": false
+    },
+    {
+      "page": 39,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=39",
+      "sections": [],
+      "textCharacters": 1824,
+      "needsScanInspection": false
+    },
+    {
+      "page": 40,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=40",
+      "sections": [],
+      "textCharacters": 1740,
+      "needsScanInspection": false
+    },
+    {
+      "page": 41,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=41",
+      "sections": [],
+      "textCharacters": 1798,
+      "needsScanInspection": false
+    },
+    {
+      "page": 42,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=42",
+      "sections": [],
+      "textCharacters": 2658,
+      "needsScanInspection": false
+    },
+    {
+      "page": 43,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=43",
+      "sections": [],
+      "textCharacters": 1972,
+      "needsScanInspection": false
+    },
+    {
+      "page": 44,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=44",
+      "sections": ["documents", "images"],
+      "textCharacters": 2335,
+      "needsScanInspection": false
+    },
+    {
+      "page": 45,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=45",
+      "sections": ["images"],
+      "textCharacters": 2263,
+      "needsScanInspection": false
+    },
+    {
+      "page": 46,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=46",
+      "sections": ["documents", "images"],
+      "textCharacters": 2748,
+      "needsScanInspection": false
+    },
+    {
+      "page": 47,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=47",
+      "sections": ["documents", "images"],
+      "textCharacters": 3076,
+      "needsScanInspection": false
+    },
+    {
+      "page": 48,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=48",
+      "sections": ["documents", "images"],
+      "textCharacters": 1198,
+      "needsScanInspection": false
+    },
+    {
+      "page": 49,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=49",
+      "sections": ["documents"],
+      "textCharacters": 2937,
+      "needsScanInspection": false
+    },
+    {
+      "page": 50,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=50",
+      "sections": ["documents", "images"],
+      "textCharacters": 1765,
+      "needsScanInspection": false
+    },
+    {
+      "page": 51,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=51",
+      "sections": ["documents"],
+      "textCharacters": 4271,
+      "needsScanInspection": false
+    },
+    {
+      "page": 52,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=52",
+      "sections": ["documents", "images"],
+      "textCharacters": 2664,
+      "needsScanInspection": false
+    },
+    {
+      "page": 53,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=53",
+      "sections": ["documents", "images"],
+      "textCharacters": 1722,
+      "needsScanInspection": false
+    },
+    {
+      "page": 54,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=54",
+      "sections": ["documents", "images"],
+      "textCharacters": 1757,
+      "needsScanInspection": false
+    },
+    {
+      "page": 55,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=55",
+      "sections": ["documents", "images"],
+      "textCharacters": 1184,
+      "needsScanInspection": false
+    },
+    {
+      "page": 56,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=56",
+      "sections": ["age", "documents", "images"],
+      "textCharacters": 1733,
+      "needsScanInspection": false
+    },
+    {
+      "page": 57,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=57",
+      "sections": ["documents", "images"],
+      "textCharacters": 1167,
+      "needsScanInspection": false
+    },
+    {
+      "page": 58,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=58",
+      "sections": ["documents", "images"],
+      "textCharacters": 1801,
+      "needsScanInspection": false
+    },
+    {
+      "page": 59,
+      "href": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf#page=59",
+      "sections": ["documents", "images"],
+      "textCharacters": 1251,
+      "needsScanInspection": false
+    }
+  ],
+  "candidateOrigin": "no-candidates-available",
+  "candidates": [],
+  "reviewerAddedRules": []
+}

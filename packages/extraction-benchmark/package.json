@@ -1,0 +1,9 @@
+{
+  "name": "@rejectionguard/extraction-benchmark",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@rejectionguard/rule-schema": "workspace:*",
+    "zod": "4.6.6"
+  }
+}

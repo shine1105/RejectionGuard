@@ -1,0 +1,37 @@
+name: Poll public examination notices
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '31 */6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notice-watcher
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      WATCHER_DB_PATH: .rejectionguard/watcher.sqlite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.2.18
+      - run: bun install --frozen-lockfile
+      - uses: actions/cache/restore@v4
+        with:
+          path: .rejectionguard/watcher.sqlite
+          key: watcher-sqlite-v1-${{ github.run_id }}
+          restore-keys: watcher-sqlite-v1-
+      - run: bun run watch:poll
+      - if: always() && hashFiles('.rejectionguard/watcher.sqlite') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .rejectionguard/watcher.sqlite
+          key: watcher-sqlite-v1-${{ github.run_id }}

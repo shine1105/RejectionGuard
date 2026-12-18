@@ -1,0 +1,32 @@
+{
+  "split": "development",
+  "model": "qwen3:4b-instruct",
+  "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "compilerVersion": 4,
+  "ocrLanguages": "eng+hin+tam",
+  "measurements": [
+    {
+      "sourceId": "nta-jee-main-2025",
+      "status": "completed",
+      "pages": 2,
+      "ocrPages": 2,
+      "extractedCharacters": 6230,
+      "extractTextAndOcrMs": 6251.4283749999995,
+      "inferenceAndCompileMs": 81652.443625,
+      "runnerCpuUserMicros": 275920,
+      "runnerCpuSystemMicros": 388457,
+      "runnerPeakRssBytes": 109969408,
+      "candidateCount": 9,
+      "emittedRules": 6,
+      "verifiedQuotations": 6,
+      "unsupportedRules": 0,
+      "rejectedCandidates": 3
+    }
+  ],
+  "ollamaEndOfRunSample": {
+    "residentBytes": 3181631242,
+    "vramBytes": 3181631242
+  },
+  "resourceScope": "Runner CPU and process peak RSS exclude Ollama and OCR child processes. Ollama residency is an end-of-run sample.",
+  "accuracyStatus": "PENDING_INDEPENDENT_LABELS"
+}

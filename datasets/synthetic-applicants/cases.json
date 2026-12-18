@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "synthetic-age-and-degree",
+  "cases": [
+    {
+      "applicant": {
+        "id": "synthetic-01",
+        "qualifications": [
+          {
+            "level": "bachelor",
+            "completedOn": "2026-12-31"
+          }
+        ],
+        "dateOfBirth": "1996-01-01",
+        "category": "obc"
+      },
+      "expected": {
+        "age": "PASS",
+        "qualification": "PASS"
+      },
+      "rationale": "Exactly 30 years old on the cut-off date."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-02",
+        "qualifications": [
+          {
+            "level": "bachelor",
+            "completedOn": "2026-12-31"
+          }
+        ],
+        "dateOfBirth": "1995-12-31",
+        "category": "sc"
+      },
+      "expected": {
+        "age": "PASS",
+        "qualification": "PASS"
+      },
+      "rationale": "Still 30 on the cut-off date."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-03",
+        "qualifications": [
+          {
+            "level": "bachelor",
+            "completedOn": "2026-12-31"
+          }
+        ],
+        "dateOfBirth": "1994-06-01",
+        "category": "ews"
+      },
+      "expected": {
+        "age": "FAIL",
+        "qualification": "PASS"
+      },
+      "rationale": "Older than the upper age boundary."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-04",
+        "qualifications": [
+          {
+            "level": "bachelor",
+            "completedOn": "2026-12-31"
+          }
+        ],
+        "dateOfBirth": "1995-01-01"
+      },
+      "expected": {
+        "age": "FAIL",
+        "qualification": "PASS"
+      },
+      "rationale": "Turns 31 on the cut-off date."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-05",
+        "qualifications": [
+          {
+            "level": "bachelor",
+            "completedOn": "2026-12-31"
+          }
+        ],
+        "dateOfBirth": "2008-01-01",
+        "category": "obc"
+      },
+      "expected": {
+        "age": "PASS",
+        "qualification": "PASS"
+      },
+      "rationale": "Exactly 18 years old on the cut-off date."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-06",
+        "qualifications": [
+          {
+            "level": "bachelor",
+            "completedOn": "2026-12-31"
+          }
+        ],
+        "dateOfBirth": "2008-01-02",
+        "category": "sc"
+      },
+      "expected": {
+        "age": "FAIL",
+        "qualification": "PASS"
+      },
+      "rationale": "Turns 18 after the cut-off date."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-07",
+        "qualifications": [
+          {
+            "level": "bachelor",
+            "completedOn": "2026-12-31"
+          }
+        ],
+        "dateOfBirth": "2007-12-31",
+        "category": "ews"
+      },
+      "expected": {
+        "age": "PASS",
+        "qualification": "PASS"
+      },
+      "rationale": "Already 18 on the cut-off date."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-08",
+        "qualifications": [
+          {
+            "level": "bachelor",
+            "completedOn": "2026-12-31"
+          }
+        ],
+        "dateOfBirth": "2004-02-29"
+      },
+      "expected": {
+        "age": "PASS",
+        "qualification": "PASS"
+      },
+      "rationale": "Leap-day birth and completion by the deadline."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-09",
+        "qualifications": [
+          {
+            "level": "bachelor",
+            "completedOn": "2026-12-31"
+          }
+        ],
+        "category": "obc"
+      },
+      "expected": {
+        "age": "REVIEW",
+        "qualification": "PASS"
+      },
+      "rationale": "Date of birth is unavailable."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-10",
+        "qualifications": [
+          {
+            "level": "bachelor",
+            "completedOn": "2027-01-01"
+          }
+        ],
+        "dateOfBirth": "2000-05-10",
+        "category": "sc"
+      },
+      "expected": {
+        "age": "PASS",
+        "qualification": "FAIL"
+      },
+      "rationale": "Bachelor’s degree completed after the deadline."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-11",
+        "qualifications": [
+          {
+            "level": "bachelor"
+          }
+        ],
+        "dateOfBirth": "2000-06-10",
+        "category": "ews"
+      },
+      "expected": {
+        "age": "PASS",
+        "qualification": "REVIEW"
+      },
+      "rationale": "Bachelor’s completion date is unavailable."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-12",
+        "qualifications": [
+          {
+            "level": "diploma",
+            "completedOn": "2026-09-01"
+          }
+        ],
+        "dateOfBirth": "2000-07-10"
+      },
+      "expected": {
+        "age": "PASS",
+        "qualification": "FAIL"
+      },
+      "rationale": "Only a diploma was declared."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-13",
+        "qualifications": [
+          {
+            "level": "master",
+            "completedOn": "2026-09-01"
+          }
+        ],
+        "dateOfBirth": "2000-08-10",
+        "category": "obc"
+      },
+      "expected": {
+        "age": "PASS",
+        "qualification": "REVIEW"
+      },
+      "rationale": "A higher qualification alone does not establish the required bachelor’s degree."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-14",
+        "qualifications": [],
+        "dateOfBirth": "2000-09-10",
+        "category": "sc"
+      },
+      "expected": {
+        "age": "PASS",
+        "qualification": "REVIEW"
+      },
+      "rationale": "No qualification information was supplied."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-15",
+        "qualifications": [],
+        "category": "ews"
+      },
+      "expected": {
+        "age": "REVIEW",
+        "qualification": "REVIEW"
+      },
+      "rationale": "Both age and qualification information are missing."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-16",
+        "qualifications": [
+          {
+            "level": "bachelor"
+          }
+        ],
+        "dateOfBirth": "2009-02-10"
+      },
+      "expected": {
+        "age": "FAIL",
+        "qualification": "REVIEW"
+      },
+      "rationale": "Below the minimum age and degree completion is unknown."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-17",
+        "qualifications": [
+          {
+            "level": "diploma",
+            "completedOn": "2007-01-01"
+          }
+        ],
+        "dateOfBirth": "1986-01-01",
+        "category": "obc"
+      },
+      "expected": {
+        "age": "FAIL",
+        "qualification": "FAIL"
+      },
+      "rationale": "Exceeds the age limit and declared a diploma only."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-18",
+        "qualifications": [
+          {
+            "level": "bachelor",
+            "completedOn": "2026-12-30"
+          }
+        ],
+        "dateOfBirth": "2001-11-09",
+        "category": "sc"
+      },
+      "expected": {
+        "age": "PASS",
+        "qualification": "PASS"
+      },
+      "rationale": "Bachelor’s degree completed one day before the deadline."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-19",
+        "qualifications": [
+          {
+            "level": "bachelor",
+            "completedOn": "2027-01-02"
+          }
+        ],
+        "dateOfBirth": "1998-11-11",
+        "category": "ews"
+      },
+      "expected": {
+        "age": "PASS",
+        "qualification": "FAIL"
+      },
+      "rationale": "Degree completion falls two days after the deadline."
+    },
+    {
+      "applicant": {
+        "id": "synthetic-20",
+        "qualifications": [
+          {
+            "level": "diploma",
+            "completedOn": "2018-04-01"
+          }
+        ]
+      },
+      "expected": {
+        "age": "REVIEW",
+        "qualification": "FAIL"
+      },
+      "rationale": "Missing birth date and declared diploma only."
+    }
+  ]
+}

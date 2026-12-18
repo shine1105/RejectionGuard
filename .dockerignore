@@ -1,0 +1,14 @@
+.git
+.agents
+.codex
+.aws
+.env
+.env.*
+!.env.example
+.rejectionguard
+**/node_modules
+**/dist
+apps/web/public/local-runtime
+test-results
+playwright-report
+**/.DS_Store

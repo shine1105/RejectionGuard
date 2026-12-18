@@ -1,0 +1,11 @@
+{
+  "name": "@rejectionguard/image-checker",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@rejectionguard/rule-schema": "workspace:*"
+  }
+}

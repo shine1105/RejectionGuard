@@ -1,0 +1,14 @@
+{
+  "name": "@rejectionguard/validation-engine",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@rejectionguard/image-checker": "workspace:*",
+    "@rejectionguard/name-match": "workspace:*",
+    "@rejectionguard/rule-schema": "workspace:*",
+    "zod": "4.6.6"
+  }
+}

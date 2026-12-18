@@ -1,0 +1,13 @@
+{
+  "name": "@rejectionguard/watcher",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@rejectionguard/rule-compiler": "workspace:*",
+    "@rejectionguard/rule-schema": "workspace:*",
+    "zod": "4.6.6"
+  }
+}

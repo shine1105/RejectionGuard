@@ -1,0 +1,43 @@
+{
+  "name": "rejectionguard",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.2.18",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "bun --env-file=.env --hot apps/api/src/index.ts",
+    "dev:web": "node node_modules/vite/bin/vite.js --config apps/web/vite.config.ts",
+    "build": "node node_modules/vite/bin/vite.js build --config apps/web/vite.config.ts",
+    "typecheck": "tsc -p apps/api && tsc -p apps/web && tsc -p packages/rule-schema && tsc -p packages/extraction-benchmark && tsc -p packages/rule-compiler && tsc -p packages/validation-engine && tsc -p packages/name-match && tsc -p packages/doc-reader && tsc -p packages/image-checker && tsc -p packages/watcher && tsc -p packages/alerts && tsc -p scripts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "benchmark:status": "bun scripts/benchmark-status.ts",
+    "benchmark:official": "bun scripts/official-benchmark.ts",
+    "benchmark:extraction": "bun packages/extraction-benchmark/src/cli.ts",
+    "compile": "bun packages/rule-compiler/src/cli.ts",
+    "compile:gemini": "LLM_PROVIDER=gemini LLM_MODEL=gemini-3.5-flash-lite bun packages/rule-compiler/src/cli.ts",
+    "watch:compile": "bun packages/watcher/src/compiler-cli.ts",
+    "watch:compile:gemini": "bun packages/watcher/src/compiler-cli.ts once --gemini",
+    "watch:review": "bun packages/watcher/src/review-cli.ts",
+    "watch:poll": "bun packages/watcher/src/cli.ts poll",
+    "watch:serve": "bun packages/watcher/src/cli.ts serve",
+    "watch:admin": "bun packages/watcher/src/cli.ts",
+    "alerts:deliver": "bun apps/api/src/alerts/cli.ts deliver",
+    "alerts:serve": "bun apps/api/src/alerts/cli.ts serve",
+    "alerts:keys": "bun apps/api/src/alerts/cli.ts keys",
+    "db:migrate": "bun scripts/migrate.ts",
+    "demo:seed": "bun scripts/seed.ts",
+    "benchmark:smoke": "bun scripts/evaluate.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "1.2.18",
+    "eslint": "9.39.2",
+    "prettier": "3.7.4",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.53.1"
+  }
+}

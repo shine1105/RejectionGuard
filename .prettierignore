@@ -1,0 +1,7 @@
+bun.lock
+node_modules
+dist
+
+apps/web/public/local-runtime/
+test-results/
+playwright-report/

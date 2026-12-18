@@ -1,0 +1,37 @@
+{
+  "split": "held-out",
+  "independentReviewStatus": "PENDING",
+  "sources": [
+    {
+      "id": "ssc-steno-2025",
+      "title": "Stenographer Grade C and D Examination 2025",
+      "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_steno_2025.pdf?mode=light",
+      "packet": "ssc-steno-2025.review.json"
+    },
+    {
+      "id": "upsc-cds-i-2027",
+      "title": "Combined Defence Services Examination I 2027",
+      "sourceUrl": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf",
+      "packet": "upsc-cds-i-2027.review.json"
+    },
+    {
+      "id": "upsc-nda-i-2027",
+      "title": "National Defence Academy and Naval Academy Examination I 2027",
+      "sourceUrl": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf",
+      "packet": "upsc-nda-i-2027.review.json"
+    },
+    {
+      "id": "tnpsc-group-iv-2024",
+      "title": "Combined Civil Services Examination IV Group IV 2024",
+      "sourceUrl": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf",
+      "packet": "tnpsc-group-iv-2024.review.json"
+    },
+    {
+      "id": "nta-cuet-pg-2025",
+      "title": "Common University Entrance Test PG 2025 application notice",
+      "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20250103091635.pdf",
+      "packet": "nta-cuet-pg-2025.review.json"
+    }
+  ],
+  "failedSources": []
+}

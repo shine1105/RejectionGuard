@@ -1,0 +1,71 @@
+{
+  "officialSource": {
+    "id": "nta-cuet-pg-2025",
+    "authority": "NTA",
+    "title": "Common University Entrance Test PG 2025 application notice",
+    "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20250103091635.pdf",
+    "publicationDate": "2025-01-02",
+    "discoveredAt": "2026-12-08T16:44:25Z",
+    "classification": "notification",
+    "pdfHash": "619b0ec23373f2792542e8731f1a30281c514b2482274a6f0e85bd383259bfa4",
+    "split": "held-out"
+  },
+  "pdfHashMatchesManifest": true,
+  "independentReviewStatus": "PENDING",
+  "independentReviewer": null,
+  "independentlyReviewedOn": null,
+  "pages": [
+    {
+      "page": 1,
+      "href": "https://nta.ac.in/Download/Notice/Notice_20250103091635.pdf#page=1",
+      "sections": ["dates"],
+      "textCharacters": 2605,
+      "needsScanInspection": false
+    },
+    {
+      "page": 2,
+      "href": "https://nta.ac.in/Download/Notice/Notice_20250103091635.pdf#page=2",
+      "sections": [],
+      "textCharacters": 2655,
+      "needsScanInspection": false
+    },
+    {
+      "page": 3,
+      "href": "https://nta.ac.in/Download/Notice/Notice_20250103091635.pdf#page=3",
+      "sections": [],
+      "textCharacters": 2062,
+      "needsScanInspection": false
+    },
+    {
+      "page": 4,
+      "href": "https://nta.ac.in/Download/Notice/Notice_20250103091635.pdf#page=4",
+      "sections": [],
+      "textCharacters": 2221,
+      "needsScanInspection": false
+    },
+    {
+      "page": 5,
+      "href": "https://nta.ac.in/Download/Notice/Notice_20250103091635.pdf#page=5",
+      "sections": [],
+      "textCharacters": 2361,
+      "needsScanInspection": false
+    },
+    {
+      "page": 6,
+      "href": "https://nta.ac.in/Download/Notice/Notice_20250103091635.pdf#page=6",
+      "sections": [],
+      "textCharacters": 6194,
+      "needsScanInspection": false
+    },
+    {
+      "page": 7,
+      "href": "https://nta.ac.in/Download/Notice/Notice_20250103091635.pdf#page=7",
+      "sections": [],
+      "textCharacters": 6162,
+      "needsScanInspection": false
+    }
+  ],
+  "candidateOrigin": "no-candidates-available",
+  "candidates": [],
+  "reviewerAddedRules": []
+}

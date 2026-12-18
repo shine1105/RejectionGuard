@@ -1,0 +1,316 @@
+{
+  "officialSource": {
+    "id": "upsc-nda-i-2027",
+    "authority": "UPSC",
+    "title": "National Defence Academy and Naval Academy Examination I 2027",
+    "sourceUrl": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf",
+    "publicationDate": "2026-12-02",
+    "discoveredAt": "2026-12-08T16:44:25Z",
+    "classification": "notification",
+    "pdfHash": "6afd06e833c9482eb091cbf9aa856410db8a34d7bb9c78dba4daf3c6b6324698",
+    "split": "held-out"
+  },
+  "pdfHashMatchesManifest": true,
+  "independentReviewStatus": "PENDING",
+  "independentReviewer": null,
+  "independentlyReviewedOn": null,
+  "pages": [
+    {
+      "page": 1,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=1",
+      "sections": ["dates"],
+      "textCharacters": 2615,
+      "needsScanInspection": false
+    },
+    {
+      "page": 2,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=2",
+      "sections": ["qualification", "images"],
+      "textCharacters": 3342,
+      "needsScanInspection": false
+    },
+    {
+      "page": 3,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=3",
+      "sections": ["dates"],
+      "textCharacters": 3093,
+      "needsScanInspection": false
+    },
+    {
+      "page": 4,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=4",
+      "sections": [],
+      "textCharacters": 2696,
+      "needsScanInspection": false
+    },
+    {
+      "page": 5,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=5",
+      "sections": ["dates"],
+      "textCharacters": 2969,
+      "needsScanInspection": false
+    },
+    {
+      "page": 6,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=6",
+      "sections": [],
+      "textCharacters": 2082,
+      "needsScanInspection": false
+    },
+    {
+      "page": 7,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=7",
+      "sections": ["age", "documents"],
+      "textCharacters": 3031,
+      "needsScanInspection": false
+    },
+    {
+      "page": 8,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=8",
+      "sections": ["age", "qualification", "documents"],
+      "textCharacters": 3522,
+      "needsScanInspection": false
+    },
+    {
+      "page": 9,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=9",
+      "sections": ["documents"],
+      "textCharacters": 3134,
+      "needsScanInspection": false
+    },
+    {
+      "page": 10,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=10",
+      "sections": ["qualification", "documents", "images"],
+      "textCharacters": 3417,
+      "needsScanInspection": false
+    },
+    {
+      "page": 11,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=11",
+      "sections": ["images"],
+      "textCharacters": 3467,
+      "needsScanInspection": false
+    },
+    {
+      "page": 12,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=12",
+      "sections": ["qualification", "documents", "images"],
+      "textCharacters": 3390,
+      "needsScanInspection": false
+    },
+    {
+      "page": 13,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=13",
+      "sections": [],
+      "textCharacters": 2945,
+      "needsScanInspection": false
+    },
+    {
+      "page": 14,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=14",
+      "sections": ["dates"],
+      "textCharacters": 3044,
+      "needsScanInspection": false
+    },
+    {
+      "page": 15,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=15",
+      "sections": ["qualification"],
+      "textCharacters": 2822,
+      "needsScanInspection": false
+    },
+    {
+      "page": 16,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=16",
+      "sections": [],
+      "textCharacters": 3264,
+      "needsScanInspection": false
+    },
+    {
+      "page": 17,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=17",
+      "sections": ["age", "qualification", "documents"],
+      "textCharacters": 3221,
+      "needsScanInspection": false
+    },
+    {
+      "page": 18,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=18",
+      "sections": [],
+      "textCharacters": 2683,
+      "needsScanInspection": false
+    },
+    {
+      "page": 19,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=19",
+      "sections": [],
+      "textCharacters": 1328,
+      "needsScanInspection": false
+    },
+    {
+      "page": 20,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=20",
+      "sections": [],
+      "textCharacters": 1965,
+      "needsScanInspection": false
+    },
+    {
+      "page": 21,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=21",
+      "sections": [],
+      "textCharacters": 2896,
+      "needsScanInspection": false
+    },
+    {
+      "page": 22,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=22",
+      "sections": [],
+      "textCharacters": 2441,
+      "needsScanInspection": false
+    },
+    {
+      "page": 23,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=23",
+      "sections": [],
+      "textCharacters": 1891,
+      "needsScanInspection": false
+    },
+    {
+      "page": 24,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=24",
+      "sections": [],
+      "textCharacters": 2026,
+      "needsScanInspection": false
+    },
+    {
+      "page": 25,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=25",
+      "sections": ["images"],
+      "textCharacters": 2818,
+      "needsScanInspection": false
+    },
+    {
+      "page": 26,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=26",
+      "sections": [],
+      "textCharacters": 2717,
+      "needsScanInspection": false
+    },
+    {
+      "page": 27,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=27",
+      "sections": ["images"],
+      "textCharacters": 3058,
+      "needsScanInspection": false
+    },
+    {
+      "page": 28,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=28",
+      "sections": [],
+      "textCharacters": 2235,
+      "needsScanInspection": false
+    },
+    {
+      "page": 29,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=29",
+      "sections": [],
+      "textCharacters": 1252,
+      "needsScanInspection": false
+    },
+    {
+      "page": 30,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=30",
+      "sections": [],
+      "textCharacters": 2178,
+      "needsScanInspection": false
+    },
+    {
+      "page": 31,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=31",
+      "sections": ["documents"],
+      "textCharacters": 2795,
+      "needsScanInspection": false
+    },
+    {
+      "page": 32,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=32",
+      "sections": [],
+      "textCharacters": 2990,
+      "needsScanInspection": false
+    },
+    {
+      "page": 33,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=33",
+      "sections": [],
+      "textCharacters": 2869,
+      "needsScanInspection": false
+    },
+    {
+      "page": 34,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=34",
+      "sections": [],
+      "textCharacters": 1753,
+      "needsScanInspection": false
+    },
+    {
+      "page": 35,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=35",
+      "sections": [],
+      "textCharacters": 2784,
+      "needsScanInspection": false
+    },
+    {
+      "page": 36,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=36",
+      "sections": ["documents"],
+      "textCharacters": 3021,
+      "needsScanInspection": false
+    },
+    {
+      "page": 37,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=37",
+      "sections": [],
+      "textCharacters": 3333,
+      "needsScanInspection": false
+    },
+    {
+      "page": 38,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=38",
+      "sections": [],
+      "textCharacters": 1375,
+      "needsScanInspection": false
+    },
+    {
+      "page": 39,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=39",
+      "sections": [],
+      "textCharacters": 1824,
+      "needsScanInspection": false
+    },
+    {
+      "page": 40,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=40",
+      "sections": [],
+      "textCharacters": 1648,
+      "needsScanInspection": false
+    },
+    {
+      "page": 41,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=41",
+      "sections": [],
+      "textCharacters": 3167,
+      "needsScanInspection": false
+    },
+    {
+      "page": 42,
+      "href": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf#page=42",
+      "sections": [],
+      "textCharacters": 1131,
+      "needsScanInspection": false
+    }
+  ],
+  "candidateOrigin": "no-candidates-available",
+  "candidates": [],
+  "reviewerAddedRules": []
+}

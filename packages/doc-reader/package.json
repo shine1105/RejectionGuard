@@ -1,0 +1,8 @@
+{
+  "name": "@rejectionguard/doc-reader",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

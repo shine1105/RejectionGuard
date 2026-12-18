@@ -1,0 +1,27 @@
+{
+  "name": "@rejectionguard/web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mediapipe/tasks-vision": "0.10.22-rc.20250304",
+    "@rejectionguard/doc-reader": "workspace:*",
+    "@rejectionguard/image-checker": "workspace:*",
+    "@rejectionguard/rule-schema": "workspace:*",
+    "@rejectionguard/validation-engine": "workspace:*",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/hin": "1.0.0",
+    "@tesseract.js-data/tam": "1.0.0",
+    "pdfjs-dist": "5.4.624",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "tesseract.js": "6.0.1",
+    "@rejectionguard/alerts": "workspace:*"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.18",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "tailwindcss": "4.1.18",
+    "vite": "7.3.8"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "@rejectionguard/rule-compiler",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@rejectionguard/rule-schema": "workspace:*",
+    "zod": "4.6.6",
+    "ai": "6.0.343",
+    "@ai-sdk/google": "3.0.152",
+    "@ai-sdk/openai-compatible": "2.0.96",
+    "unpdf": "3.0.0"
+  },
+  "exports": {
+    "./pdf": "./src/pdf.ts",
+    "./compile": "./src/compile.ts",
+    "./provider": "./src/provider.ts"
+  }
+}

@@ -1,0 +1,540 @@
+{
+  "officialSource": {
+    "id": "tnpsc-group-iv-2024",
+    "authority": "TNPSC",
+    "title": "Combined Civil Services Examination IV Group IV 2024",
+    "sourceUrl": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf",
+    "publicationDate": "2024-01-30",
+    "discoveredAt": "2026-12-08T16:44:25Z",
+    "classification": "notification",
+    "pdfHash": "899835eb1d6913562e02f1f1ca758d8b249e4fee6dcec8834383b1fe8bd71685",
+    "split": "held-out"
+  },
+  "pdfHashMatchesManifest": true,
+  "independentReviewStatus": "PENDING",
+  "independentReviewer": null,
+  "independentlyReviewedOn": null,
+  "pages": [
+    {
+      "page": 1,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=1",
+      "sections": ["dates", "documents"],
+      "textCharacters": 2448,
+      "needsScanInspection": false
+    },
+    {
+      "page": 2,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=2",
+      "sections": [],
+      "textCharacters": 3104,
+      "needsScanInspection": false
+    },
+    {
+      "page": 3,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=3",
+      "sections": [],
+      "textCharacters": 1650,
+      "needsScanInspection": false
+    },
+    {
+      "page": 4,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=4",
+      "sections": [],
+      "textCharacters": 1813,
+      "needsScanInspection": false
+    },
+    {
+      "page": 5,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=5",
+      "sections": ["documents"],
+      "textCharacters": 2765,
+      "needsScanInspection": false
+    },
+    {
+      "page": 6,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=6",
+      "sections": ["age"],
+      "textCharacters": 2267,
+      "needsScanInspection": false
+    },
+    {
+      "page": 7,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=7",
+      "sections": ["age"],
+      "textCharacters": 1747,
+      "needsScanInspection": false
+    },
+    {
+      "page": 8,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=8",
+      "sections": ["age", "documents"],
+      "textCharacters": 2889,
+      "needsScanInspection": false
+    },
+    {
+      "page": 9,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=9",
+      "sections": ["age", "documents"],
+      "textCharacters": 1967,
+      "needsScanInspection": false
+    },
+    {
+      "page": 10,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=10",
+      "sections": ["documents"],
+      "textCharacters": 2387,
+      "needsScanInspection": false
+    },
+    {
+      "page": 11,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=11",
+      "sections": ["documents"],
+      "textCharacters": 2312,
+      "needsScanInspection": false
+    },
+    {
+      "page": 12,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=12",
+      "sections": ["documents"],
+      "textCharacters": 2184,
+      "needsScanInspection": false
+    },
+    {
+      "page": 13,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=13",
+      "sections": ["documents"],
+      "textCharacters": 2208,
+      "needsScanInspection": false
+    },
+    {
+      "page": 14,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=14",
+      "sections": ["documents"],
+      "textCharacters": 2154,
+      "needsScanInspection": false
+    },
+    {
+      "page": 15,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=15",
+      "sections": ["documents"],
+      "textCharacters": 2383,
+      "needsScanInspection": false
+    },
+    {
+      "page": 16,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=16",
+      "sections": ["documents"],
+      "textCharacters": 2366,
+      "needsScanInspection": false
+    },
+    {
+      "page": 17,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=17",
+      "sections": ["documents"],
+      "textCharacters": 2482,
+      "needsScanInspection": false
+    },
+    {
+      "page": 18,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=18",
+      "sections": ["documents"],
+      "textCharacters": 2314,
+      "needsScanInspection": false
+    },
+    {
+      "page": 19,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=19",
+      "sections": ["qualification", "documents"],
+      "textCharacters": 2204,
+      "needsScanInspection": false
+    },
+    {
+      "page": 20,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=20",
+      "sections": ["documents"],
+      "textCharacters": 3494,
+      "needsScanInspection": false
+    },
+    {
+      "page": 21,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=21",
+      "sections": ["qualification", "documents"],
+      "textCharacters": 3241,
+      "needsScanInspection": false
+    },
+    {
+      "page": 22,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=22",
+      "sections": ["documents"],
+      "textCharacters": 2463,
+      "needsScanInspection": false
+    },
+    {
+      "page": 23,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=23",
+      "sections": ["age", "documents"],
+      "textCharacters": 2871,
+      "needsScanInspection": false
+    },
+    {
+      "page": 24,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=24",
+      "sections": ["documents"],
+      "textCharacters": 3277,
+      "needsScanInspection": false
+    },
+    {
+      "page": 25,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=25",
+      "sections": ["documents"],
+      "textCharacters": 3473,
+      "needsScanInspection": false
+    },
+    {
+      "page": 26,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=26",
+      "sections": ["age", "documents"],
+      "textCharacters": 2885,
+      "needsScanInspection": false
+    },
+    {
+      "page": 27,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=27",
+      "sections": ["documents", "images"],
+      "textCharacters": 3182,
+      "needsScanInspection": false
+    },
+    {
+      "page": 28,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=28",
+      "sections": ["images"],
+      "textCharacters": 2595,
+      "needsScanInspection": false
+    },
+    {
+      "page": 29,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=29",
+      "sections": ["images"],
+      "textCharacters": 3670,
+      "needsScanInspection": false
+    },
+    {
+      "page": 30,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=30",
+      "sections": [],
+      "textCharacters": 13,
+      "needsScanInspection": true
+    },
+    {
+      "page": 31,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=31",
+      "sections": [],
+      "textCharacters": 357,
+      "needsScanInspection": false
+    },
+    {
+      "page": 32,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=32",
+      "sections": ["dates", "fees"],
+      "textCharacters": 3454,
+      "needsScanInspection": false
+    },
+    {
+      "page": 33,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=33",
+      "sections": ["dates", "images"],
+      "textCharacters": 3389,
+      "needsScanInspection": false
+    },
+    {
+      "page": 34,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=34",
+      "sections": ["dates", "documents"],
+      "textCharacters": 3177,
+      "needsScanInspection": false
+    },
+    {
+      "page": 35,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=35",
+      "sections": ["documents"],
+      "textCharacters": 3458,
+      "needsScanInspection": false
+    },
+    {
+      "page": 36,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=36",
+      "sections": ["documents", "images"],
+      "textCharacters": 2540,
+      "needsScanInspection": false
+    },
+    {
+      "page": 37,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=37",
+      "sections": [],
+      "textCharacters": 2724,
+      "needsScanInspection": false
+    },
+    {
+      "page": 38,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=38",
+      "sections": ["dates", "documents"],
+      "textCharacters": 2598,
+      "needsScanInspection": false
+    },
+    {
+      "page": 39,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=39",
+      "sections": ["age", "documents", "images"],
+      "textCharacters": 2693,
+      "needsScanInspection": false
+    },
+    {
+      "page": 40,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=40",
+      "sections": ["age", "documents", "images"],
+      "textCharacters": 1739,
+      "needsScanInspection": false
+    },
+    {
+      "page": 41,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=41",
+      "sections": ["age", "documents", "images"],
+      "textCharacters": 1703,
+      "needsScanInspection": false
+    },
+    {
+      "page": 42,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=42",
+      "sections": ["documents", "images"],
+      "textCharacters": 1099,
+      "needsScanInspection": false
+    },
+    {
+      "page": 43,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=43",
+      "sections": ["age", "documents", "images"],
+      "textCharacters": 1838,
+      "needsScanInspection": false
+    },
+    {
+      "page": 44,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=44",
+      "sections": ["documents", "images"],
+      "textCharacters": 2125,
+      "needsScanInspection": false
+    },
+    {
+      "page": 45,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=45",
+      "sections": [],
+      "textCharacters": 2072,
+      "needsScanInspection": false
+    },
+    {
+      "page": 46,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=46",
+      "sections": ["age", "qualification", "documents"],
+      "textCharacters": 2825,
+      "needsScanInspection": false
+    },
+    {
+      "page": 47,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=47",
+      "sections": ["documents", "images"],
+      "textCharacters": 1884,
+      "needsScanInspection": false
+    },
+    {
+      "page": 48,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=48",
+      "sections": ["qualification", "documents"],
+      "textCharacters": 3209,
+      "needsScanInspection": false
+    },
+    {
+      "page": 49,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=49",
+      "sections": ["documents", "images"],
+      "textCharacters": 2670,
+      "needsScanInspection": false
+    },
+    {
+      "page": 50,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=50",
+      "sections": ["age", "qualification", "documents"],
+      "textCharacters": 3014,
+      "needsScanInspection": false
+    },
+    {
+      "page": 51,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=51",
+      "sections": ["age", "qualification", "documents"],
+      "textCharacters": 3238,
+      "needsScanInspection": false
+    },
+    {
+      "page": 52,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=52",
+      "sections": ["age", "qualification", "documents"],
+      "textCharacters": 3314,
+      "needsScanInspection": false
+    },
+    {
+      "page": 53,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=53",
+      "sections": ["documents"],
+      "textCharacters": 2749,
+      "needsScanInspection": false
+    },
+    {
+      "page": 54,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=54",
+      "sections": ["documents"],
+      "textCharacters": 2843,
+      "needsScanInspection": false
+    },
+    {
+      "page": 55,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=55",
+      "sections": ["documents"],
+      "textCharacters": 1089,
+      "needsScanInspection": false
+    },
+    {
+      "page": 56,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=56",
+      "sections": [],
+      "textCharacters": 2131,
+      "needsScanInspection": false
+    },
+    {
+      "page": 57,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=57",
+      "sections": [],
+      "textCharacters": 2589,
+      "needsScanInspection": false
+    },
+    {
+      "page": 58,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=58",
+      "sections": [],
+      "textCharacters": 2590,
+      "needsScanInspection": false
+    },
+    {
+      "page": 59,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=59",
+      "sections": [],
+      "textCharacters": 2032,
+      "needsScanInspection": false
+    },
+    {
+      "page": 60,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=60",
+      "sections": [],
+      "textCharacters": 2542,
+      "needsScanInspection": false
+    },
+    {
+      "page": 61,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=61",
+      "sections": [],
+      "textCharacters": 2629,
+      "needsScanInspection": false
+    },
+    {
+      "page": 62,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=62",
+      "sections": ["images"],
+      "textCharacters": 3274,
+      "needsScanInspection": false
+    },
+    {
+      "page": 63,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=63",
+      "sections": [],
+      "textCharacters": 3044,
+      "needsScanInspection": false
+    },
+    {
+      "page": 64,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=64",
+      "sections": ["images"],
+      "textCharacters": 3142,
+      "needsScanInspection": false
+    },
+    {
+      "page": 65,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=65",
+      "sections": [],
+      "textCharacters": 2204,
+      "needsScanInspection": false
+    },
+    {
+      "page": 66,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=66",
+      "sections": [],
+      "textCharacters": 1902,
+      "needsScanInspection": false
+    },
+    {
+      "page": 67,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=67",
+      "sections": ["images"],
+      "textCharacters": 3174,
+      "needsScanInspection": false
+    },
+    {
+      "page": 68,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=68",
+      "sections": ["images"],
+      "textCharacters": 2232,
+      "needsScanInspection": false
+    },
+    {
+      "page": 69,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=69",
+      "sections": ["images"],
+      "textCharacters": 2863,
+      "needsScanInspection": false
+    },
+    {
+      "page": 70,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=70",
+      "sections": ["documents"],
+      "textCharacters": 3364,
+      "needsScanInspection": false
+    },
+    {
+      "page": 71,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=71",
+      "sections": [],
+      "textCharacters": 1561,
+      "needsScanInspection": false
+    },
+    {
+      "page": 72,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=72",
+      "sections": ["documents"],
+      "textCharacters": 1606,
+      "needsScanInspection": false
+    },
+    {
+      "page": 73,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=73",
+      "sections": ["age", "documents", "images"],
+      "textCharacters": 1091,
+      "needsScanInspection": false
+    },
+    {
+      "page": 74,
+      "href": "https://www.tnpsc.gov.in/Document/english/1_2024-Eng.pdf#page=74",
+      "sections": ["images"],
+      "textCharacters": 286,
+      "needsScanInspection": false
+    }
+  ],
+  "candidateOrigin": "no-candidates-available",
+  "candidates": [],
+  "reviewerAddedRules": []
+}
