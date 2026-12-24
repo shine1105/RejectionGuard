@@ -1,6 +1,7 @@
 import type { Evidence, Rule } from '@rejectionguard/rule-schema';
 
 export type Examination = {
+  slug?: string;
   id: string;
   code: string;
   title: string;
@@ -35,6 +36,7 @@ function metadata(id: string, page: number, section: string, quote: string) {
 export const examinations: Examination[] = [
   {
     id: sourceDocumentId,
+    slug: 'ssc-cgl-2024',
     code: 'SSC CGL 2024',
     title: 'Combined Graduate Level Examination, 2024',
     authority: 'Staff Selection Commission',
@@ -149,28 +151,49 @@ export const examinations: Examination[] = [
 ];
 
 export function ruleTitle(rule: Rule): string {
+  if (
+    'requirement' in rule &&
+    rule.requirement?.trim() &&
+    ![rule.type, 'manual requirement'].includes(
+      rule.requirement.trim().toLowerCase(),
+    )
+  )
+    return rule.requirement.trim();
   switch (rule.type) {
     case 'age':
       return 'Age eligibility';
     case 'relaxation':
-      return `Age relaxation · ${rule.category.toUpperCase()}`;
+      return 'Age relaxation for ' + rule.category;
     case 'qualification':
       return 'Educational qualification';
     case 'identity':
-      if (rule.requiredFields?.length === 1) {
-        if (rule.requiredFields[0] === 'name') return 'Application name';
-        if (rule.requiredFields[0] === 'dateOfBirth')
-          return 'Application date of birth';
-      }
-      return 'Identity consistency';
+      return 'Match your identity details';
     case 'image':
-      return rule.kind === 'signature' ? 'Scanned signature' : rule.kind;
+      return {
+        signature: 'Scanned signature',
+        photo: 'Photograph',
+        thumb: 'Thumb impression',
+      }[rule.kind];
     case 'date':
-      return rule.event;
+      return rule.event.toLowerCase() === 'date'
+        ? 'Application deadline'
+        : rule.event;
+    case 'experience':
+      return 'Qualifying service and work history';
+    case 'document':
+      return rule.preparation?.liveCapture
+        ? 'Upload your ' +
+            rule.document.toLowerCase() +
+            ' and take a live photo'
+        : 'Prepare your ' + rule.document;
+    case 'certificate':
+      return 'Check your ' + rule.certificate + ' certificate';
+    case 'declaration':
+      return 'Confirm the application declaration';
+    case 'fee':
+      return 'Application fee';
     case 'unsupported':
-      return 'Manual requirement';
-    default:
-      return rule.type;
+      return 'Check the instructions on page ' + rule.evidence.page;
   }
 }
 
@@ -223,7 +246,7 @@ export function ruleSummary(rule: Rule): string {
         : `Required level: ${rule.level}.`;
     case 'identity':
     case 'unsupported':
-      return rule.requirement;
+      return 'Read the cited passage for details.';
     case 'image':
       return (
         [

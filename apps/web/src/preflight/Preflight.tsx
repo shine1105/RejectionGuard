@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import {
+  educationLevels,
   validateApplication,
   type Applicant,
 } from '@rejectionguard/validation-engine';
@@ -24,6 +25,7 @@ type Profile = {
   dateOfBirth: string;
   category: string;
   qualification: string;
+  degreeName: string;
   completedOn: string;
   recordsConfirmed: boolean;
 };
@@ -33,6 +35,7 @@ const emptyProfile: Profile = {
   dateOfBirth: '',
   category: '',
   qualification: '',
+  degreeName: '',
   completedOn: '',
   recordsConfirmed: false,
 };
@@ -146,13 +149,22 @@ function ProfileForm({
           onChange={(event) => edit('qualification', event.target.value)}
         >
           <option value="">Choose qualification</option>
-          <option value="bachelor">Recognized bachelor’s degree</option>
-          <option value="equivalent">
-            Equivalent or another qualification
-          </option>
+          {Object.entries(educationLevels).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
         </select>
       </label>
-      <label>
+      <label className="rg-field">
+        Degree name (optional)
+        <input
+          maxLength={256}
+          value={profile.degreeName}
+          onChange={(event) => edit('degreeName', event.target.value)}
+        />
+      </label>
+      <label className="rg-field">
         Qualification completion date
         <input
           type="date"
@@ -344,7 +356,11 @@ function SignatureStep({
 
 export type Report = ReturnType<typeof validateApplication>;
 
-function ReportView({
+// Browser back/forward can revisit a report. Discard ticks with its in-memory result.
+const confirmedItems = new WeakMap<Report, Set<number>>();
+
+export function ReportView({
+  restored = false,
   exam,
   post,
   report,
@@ -353,10 +369,21 @@ function ReportView({
 }: {
   exam: Examination;
   post: string;
+  restored?: boolean;
   report: Report;
   onRecheck: () => void;
   onPrepare: () => void;
 }) {
+  const [ticked, setTicked] = useState<Set<number>>(
+    () => confirmedItems.get(report) ?? new Set(),
+  );
+  const checks = report.results.map((check, index) => ({
+    check,
+    index,
+    rule: exam.rules.find((rule) => rule.id === check.ruleId),
+  }));
+  const manual = checks.filter(({ check }) => check.status === 'REVIEW');
+  const automatic = checks.filter(({ check }) => check.status !== 'REVIEW');
   return (
     <section className="rg-report rg-stack" aria-labelledby="report-title">
       <header className="rg-panel rg-stack">
@@ -372,6 +399,13 @@ function ReportView({
           {exam.title} · {post}
           {exam.version !== undefined && ` · Published version ${exam.version}`}
         </p>
+        {restored && (
+          <p className="rg-note">
+            Restored summary from your last check. Entered values, files and
+            checklist ticks were cleared. Run preflight again for current
+            results.
+          </p>
+        )}
         <dl className="rg-counts">
           <div>
             <dt>Pass</dt>
@@ -403,7 +437,7 @@ function ReportView({
             type="button"
             onClick={onRecheck}
           >
-            Edit and recheck
+            {restored ? 'Start preflight' : 'Edit and recheck'}
           </button>
           <button
             className="rg-button secondary"
@@ -415,60 +449,127 @@ function ReportView({
         </div>
       </header>
       <div className="rg-stack" aria-label="Validation checks">
-        {report.results.map((check, index) => {
-          const rule = exam.rules.find(({ id }) => id === check.ruleId);
-          const title = rule ? ruleTitle(rule) : 'Rule coverage';
-          return (
-            <article className="rg-panel rg-result" key={index}>
-              <div className="rg-row">
-                <h2>{title}</h2>
-                <span className={`rg-status ${check.status.toLowerCase()}`}>
-                  {check.status}
-                </span>
-              </div>
-              <p>{check.message}</p>
-              {rule?.type === 'unsupported' && <p>{rule.requirement}</p>}
-              {check.fix && (
-                <p>
-                  <strong>Next step</strong> {check.fix}
-                </p>
-              )}
-              {check.evidence && (
-                <EvidenceCard exam={exam} evidence={check.evidence} />
-              )}
-              {check.supportingEvidence?.map((evidence, evidenceIndex) => (
-                <EvidenceCard
-                  key={evidenceIndex}
-                  exam={exam}
-                  evidence={evidence}
-                />
-              ))}
-            </article>
-          );
-        })}
+        {[
+          { heading: 'Automatic checks', group: automatic, checklist: false },
+          { heading: 'Confirm these yourself', group: manual, checklist: true },
+        ].map(({ heading, group, checklist }) => (
+          <section key={heading} className="rg-stack">
+            <h2>{heading}</h2>
+            {checklist && manual.length > 0 && (
+              <p className="rg-note">
+                Check each item against the official notice. Ticking a box
+                records your progress here and leaves the result unchanged.{' '}
+                {ticked.size} of {manual.length} confirmed.
+              </p>
+            )}
+            {!group.length && (
+              <p>
+                {checklist
+                  ? 'No items need confirmation.'
+                  : 'No automatic results are available yet.'}
+              </p>
+            )}
+            {group.map(({ check, index, rule }) => {
+              const title =
+                check.reasonCode?.startsWith('SERVICE_') &&
+                check.reasonCode !== 'SERVICE_CONDITIONS'
+                  ? 'Length of qualifying service'
+                  : rule
+                    ? ruleTitle(rule)
+                    : check.reasonCode === 'POST_NOT_SELECTED'
+                      ? 'Choose the post you are applying for'
+                      : 'Read the full notice and any updates';
+              return (
+                <article className="rg-panel rg-result" key={index}>
+                  <div className="rg-row">
+                    <h3>
+                      {checklist ? (
+                        <label className="rg-checkline">
+                          <input
+                            type="checkbox"
+                            checked={ticked.has(index)}
+                            onChange={() => {
+                              const next = new Set(ticked);
+                              if (next.has(index)) next.delete(index);
+                              else next.add(index);
+                              confirmedItems.set(report, next);
+                              setTicked(next);
+                            }}
+                          />
+                          {title}
+                        </label>
+                      ) : (
+                        title
+                      )}
+                    </h3>
+                    <span className={`rg-status ${check.status.toLowerCase()}`}>
+                      {check.status}
+                    </span>
+                  </div>
+                  <p>{check.message}</p>
+
+                  {check.fix && (
+                    <p>
+                      <strong>Next step</strong> {check.fix}
+                    </p>
+                  )}
+                  {check.evidence && (
+                    <EvidenceCard exam={exam} evidence={check.evidence} />
+                  )}
+                  {check.supportingEvidence?.map((evidence, evidenceIndex) => (
+                    <EvidenceCard
+                      key={evidenceIndex}
+                      exam={exam}
+                      evidence={evidence}
+                    />
+                  ))}
+                </article>
+              );
+            })}
+          </section>
+        ))}
       </div>
     </section>
   );
 }
 
 export function Preflight({
+  sample = false,
+  autoRun = false,
   exam,
   post,
   onExit,
+  report,
   onReport,
   onPrepare,
 }: {
   exam: Examination;
   post: string;
+  sample?: boolean;
+  autoRun?: boolean;
   onExit: () => void;
+  report?: Report;
   onReport: (report?: Report) => void;
   onPrepare: () => void;
 }) {
   const [step, setStep] = useState(0);
-  const [profile, setProfile] = useState(emptyProfile);
+  const [profile, setProfile] = useState(
+    sample
+      ? {
+          ...emptyProfile,
+          name: 'Mira Synthetic',
+          dateOfBirth: '1995-01-02',
+          qualification: 'bachelor',
+          degreeName: 'B.Sc',
+          category: 'ur',
+          completedOn: '2017-05-30',
+          recordsConfirmed: true,
+        }
+      : emptyProfile,
+  );
   const [document, setDocument] = useState<DocumentFields>();
   const [signature, setSignature] = useState<Picture>();
-  const [report, setReport] = useState<Report>();
+
   const [error, setError] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
   const postTitle =
@@ -480,6 +581,19 @@ export function Preflight({
     else heading.current?.focus();
   }, [step, report]);
 
+  const sampleForm = useRef<HTMLFormElement>(null);
+  const runOnce = useRef(autoRun);
+  useEffect(() => {
+    if (!runOnce.current) return;
+    runOnce.current = false;
+    history.replaceState(
+      { ...history.state, runOnce: false },
+      '',
+      location.href,
+    );
+    if (sampleForm.current) sampleForm.current.requestSubmit();
+    else run();
+  }, []);
   function run() {
     const useProfile = profile.recordsConfirmed;
     const dateOfBirth = useProfile
@@ -497,6 +611,7 @@ export function Preflight({
           ? [
               {
                 level: profile.qualification,
+                degreeName: profile.degreeName.trim() || undefined,
                 completedOn: profile.completedOn || undefined,
               },
             ]
@@ -533,7 +648,7 @@ export function Preflight({
           requirementsComplete: exam.requirementsComplete,
         },
       });
-      setReport(result);
+
       onReport(result);
     } catch {
       setError(
@@ -563,6 +678,8 @@ export function Preflight({
           </header>
         )}
         <PublishedForm
+          sample={sample}
+          formRef={sampleForm}
           rules={exam.rules}
           post={post}
           hidden={Boolean(report)}
@@ -576,7 +693,6 @@ export function Preflight({
             post={postTitle}
             report={report}
             onRecheck={() => {
-              setReport(undefined);
               onReport();
             }}
           />
@@ -600,7 +716,6 @@ export function Preflight({
           post={postTitle}
           report={report}
           onRecheck={() => {
-            setReport(undefined);
             onReport();
             setStep(0);
           }}

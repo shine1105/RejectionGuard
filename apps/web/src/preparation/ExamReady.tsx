@@ -414,7 +414,7 @@ function Workspace({
           'Rule version ' + (exam.version ?? 'archived'),
           exam.requirementsComplete
             ? 'Reviewed coverage confirmed.'
-            : 'Review overall rule coverage with the official notice.',
+            : 'Read the full notice and check any remaining requirements yourself.',
           ...documents.map(
             ({ title, status, evidence, outputName }) =>
               status +
@@ -477,8 +477,8 @@ function Workspace({
         </p>
         {!exam.requirementsComplete && (
           <p>
-            Rule coverage has not been confirmed. Verify the full notice and
-            complete application preflight separately.
+            Some requirements need a manual check. Compare your documents with
+            the full notice and run preflight before submitting.
           </p>
         )}
         <p>

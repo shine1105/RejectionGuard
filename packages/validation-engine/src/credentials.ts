@@ -12,42 +12,94 @@ import {
   type Qualification,
 } from './input';
 
-const degreeLevels = new Map([
-  ['diploma', 0],
-  ['bachelor', 1],
-  ['bachelor’s degree', 1],
-  ["bachelor's degree", 1],
-  ['master', 2],
-  ['master’s degree', 2],
-  ["master's degree", 2],
-  ['doctorate', 3],
-  ['phd', 3],
-]);
-
-function checkCredential(rule: QualificationRule, credential: Qualification) {
-  const level = canonicalLabel(credential.level);
-  const accepted = [rule.level, ...(rule.acceptedQualifications ?? [])].map(
-    canonicalLabel,
+export const educationLevels = {
+  '10th': '10th',
+  '12th': '12th',
+  diploma: 'Diploma',
+  bachelor: "Bachelor's",
+  master: "Master's",
+  doctorate: 'Doctorate',
+} as const;
+type Level = keyof typeof educationLevels;
+const aliases: Record<Level, string[]> = {
+  '10th': [
+    '10',
+    '10th',
+    'class 10',
+    'class x',
+    'matriculation',
+    'secondary',
+    'secondary school',
+  ],
+  '12th': [
+    '12',
+    '12th',
+    'class 12',
+    'class xii',
+    'higher secondary',
+    'senior secondary',
+    '10+2',
+  ],
+  diploma: ['diploma'],
+  bachelor: [
+    'bachelor',
+    'bachelors',
+    'bachelor degree',
+    'bachelors degree',
+    'graduation',
+    'graduate',
+    'undergraduate degree',
+  ],
+  master: [
+    'master',
+    'masters',
+    'master degree',
+    'masters degree',
+    'postgraduate degree',
+    'post graduation',
+    'postgraduate',
+  ],
+  doctorate: ['doctorate', 'doctoral degree', 'phd', 'doctor of philosophy'],
+};
+function normalize(value: string) {
+  return canonicalLabel(value).replace(/[.’']/gu, '');
+}
+export function educationLevel(value: string) {
+  return (Object.keys(aliases) as Level[]).find((key) =>
+    aliases[key].includes(normalize(value)),
   );
-  if (!accepted.includes(level)) {
-    const rank = degreeLevels.get(level);
-    const requiredRank = degreeLevels.get(canonicalLabel(rule.level));
-    if (
-      rule.equivalenceAllowed ||
-      (rank !== undefined && requiredRank !== undefined && rank > requiredRank)
-    ) {
-      return result(
-        rule,
-        'REVIEW',
-        'EQUIVALENCE_UNCONFIRMED',
-        'Confirm that the authority accepts the declared qualification.',
-      );
-    }
+}
+const degrees = new Map<string, Level>([
+  ['bsc', 'bachelor'],
+  ['ba', 'bachelor'],
+  ['btech', 'bachelor'],
+  ['bcom', 'bachelor'],
+  ['be', 'bachelor'],
+  ['msc', 'master'],
+  ['ma', 'master'],
+  ['mtech', 'master'],
+  ['mba', 'master'],
+  ['phd', 'doctorate'],
+]);
+function checkCredential(rule: QualificationRule, credential: Qualification) {
+  const level = educationLevel(credential.level);
+  const name = normalize(credential.degreeName ?? '');
+  const namedLevel = degrees.get(name) ?? educationLevel(name);
+  const accepted = [rule.level, ...(rule.acceptedQualifications ?? [])];
+  // A named programme is narrower than its education level.
+  const matches =
+    level &&
+    accepted.some(
+      (value) =>
+        educationLevel(value) === level ||
+        (degrees.get(normalize(value)) === level && normalize(value) === name),
+    );
+  if (!matches || (namedLevel && namedLevel !== level)) {
     return result(
       rule,
-      'FAIL',
-      'QUALIFICATION_MISMATCH',
-      `The declared qualification does not match the published requirement (${rule.level}).`,
+      'REVIEW',
+      'EQUIVALENCE_UNCONFIRMED',
+      'Check whether the notice accepts your qualification or an equivalent degree.',
     );
   }
 

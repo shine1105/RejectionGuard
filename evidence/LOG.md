@@ -448,3 +448,119 @@ Added five synthetic application and certificate comparisons in `tests/name-matc
 Added `bun run benchmark:status` and documented its limits. All ten packets matched manifest metadata and had sequential page indexes. The command exited 1 as expected because all five development and all five held-out labels are missing. No official scores were produced. Independent review, model finalization and approved hosted verification remain outstanding.
 
 In a temporary source copy with matching lockfile dependencies, typecheck, lint, production build with Vite's runner config loader, synthetic benchmark smoke and five name tests passed. Five isolated synthetic CLI checks passed for valid input, out-of-range evidence, pending review, wrong label hash and broken packet pagination. No applicant data, paid services or deployment were used.
+
+### 2026-12-21 — Phase A local stabilisation
+
+- Used `~/Developer/RejectionGuard` on main at 4a16a9d. Preserved the existing formatting edits in the two watcher source files. The recorded temporary archive could not be located. Recovered 17 distinct Bun test files and three missing fixtures from local Phase 7 image 82af18137dfd, excluding macOS metadata. Updated stale preview tests for revision-bound saves and citation blockers. Recreated browser coverage and added regressions for revision safety, cross-provider job skipping, scoring, and disabled sync. This is not an exact reconstruction of the archived file set.
+- Added the example environment, Node 24 version file, combined local startup, test scripts and CI steps for Postgres and Chromium. Sync now requires explicit opt-in. With in-memory SQLite, `bun run dev` served Vite on port 4299 and proxied both the catalog and alert config to port 4298. The check stopped the session with SIGINT.
+- Homebrew Node failed loading simdjson. Verification used NVM Node 24.22.3 and Bun 1.2.18. Vite's installed esbuild 0.28.2 executable initially stalled. Replacing its two local hard links with separate byte-identical executable copies resolved the build. This machine-local repair is outside source control. The first browser run against a previous build was excluded from the final results.
+- Frozen install, strict TypeScript, ESLint, Prettier, production build and synthetic benchmark smoke passed. The build emitted dependency annotation warnings. The synthetic replay reported zero incorrect applicant passes. Bun passed 328 tests across 19 files, 783 assertions, zero skips or failures, with a disposable loopback PostgreSQL 18.3 cluster. Playwright passed 20 Chromium checks across desktop and emulated mobile against the new production bundle after fixing a test selector. Scenarios included OCR with a generated image, signature preflight, local vault encryption and deletion, pinned published evidence, version changes, report export and local watchlists. These checks do not establish physical-device compatibility or universal network privacy.
+- Local Podman built the Dockerfile and ran the non-root image. Checked test dependency isolation and SQLite migration on ephemeral storage. Health, homepage, exam list and English OCR data returned HTTP 200. Disabled preferences returned 403. Stopped the temporary container and VM. No live polling, hosted model calls, deployment, Git commit or push. Hosted GitHub Actions and the Docker runner remain unverified. Phase B was not started.
+
+### 2026-12-22 — Phase B departmental pilot awaiting review
+
+- Imported the seven-page UPSC CBI DSP LDCE 2027 notice through the watcher into the isolated, ignored .rejectionguard/phase-b-cbi.sqlite database. UPSC listed no additional downloads at inspection. The scope is restricted to departmental applicants. The dated DoPT rules on Gazette page 15 are essential. The two document hashes and exact source URLs are pinned in packages/watcher/src/pilot.ts. Only this pairing can supply the additional Gazette evidence. The polling allowlist is unchanged. See [pilot review instructions](../docs/PILOT.md).
+- Gemini was not configured in the primary checkout. Used local Qwen3 4B Instruct with Ollama cloud features disabled. The initial third batch timed out at 90 seconds. Extended local requests to 240 seconds, retained the hosted limit and the worker ceiling, and retried with an 8192-token Ollama context after queue backoff. The PDF parser warned about an undefined font function. Stored pages and the 15 proposed citations were checked for textual matches. Reviewers still need to check the visual originals.
+- Job 1 completed on attempt two with eight date candidates and 16 rejected candidates. Saved a separate, manually assembled revision 1 with 15 pending rules including age, graduation, category relief, departmental service and manual checks. Original output remains available in review. Verified the authenticated review page on a temporary SQLite backup with both PDF links and no approval. No approval or publication exists in the pilot database.
+- Typecheck, lint, formatting, production build, synthetic benchmark smoke, 330 Bun tests including temporary PostgreSQL 18 and 22 Chromium checks across desktop and mobile emulation passed. The pilot rehearsal verified pending rules remain inactive, a four-check baseline passes with overall REVIEW, and isolated age, qualification and deadline failures. A questionable signature background and unconfirmed relaxation require REVIEW. Browser tests rejected corrupt image bytes and exercised an explicit format failure only on fictional requirements. There is no complete eligibility PASS or confirmed signature-format limit for this pilot.
+- Human review, final amendment and portal checks, approval, publication and a post-publication preflight are outstanding. No independent benchmark labeling, hosted inference, paid services, deployment or Git publication occurred.
+
+## 2026-12-22 · Pilot review and independent label preparation
+
+Added per-rule decisions for saved drafts, revision checks and the pilot:review shortcut. An authenticated request against a temporary SQLite copy returned HTTP 200 with 15 selectors, both pilot PDF links, revision 1 and zero approvals. The original remains pending human review and unpublished.
+
+Typecheck passed after correcting the pending test fixture. Lint, format:check, build and benchmark:smoke passed with zero incorrect smoke passes. Bun reported 329 passed, one optional PostgreSQL connectivity test skipped and zero failed. Browser tests passed 22/22. Git diff whitespace check passed.
+
+Prepared five blank held-out worksheets outside ground-truth. The benchmark:status command exited 1 because both splits have 0/5 labels. Official scoring remains pending independent review. The current official extraction runner restricts execution to development with Ollama. No Gemini score, deployment or paid service was initiated.
+
+## 2026-12-23 · Cloudflare Pages and D1 local verification
+
+Built the Pages Worker and read-only D1 export in the Developer checkout. Wrangler 4.177.0 ran against a temporary local D1 database with the synthetic exam. HTTP checks passed for health, exam list, detail, rules, posts, changes, document metadata, authorities, disabled alert configuration, empty calendar, static CSP and rejected POST. Tests cover Unicode chunk reconstruction, exclusion of draft and raw page content, incomplete imports, unreviewed rules and generic database failures.
+
+Typecheck, ESLint, Prettier, git diff whitespace check, Pages build and smoke benchmark passed. The benchmark reported zero incorrect passes. Bun ran 331 passing tests with the optional PostgreSQL test skipped. All 22 browser tests passed against the existing local app. The Wrangler smoke check was separate. No hosted D1 database was created or tested. The pilot remains unpublished. Calendar candidates remain pending and excluded. No billing, commit, push or deployment.
+
+## 2026-12-23 · Approved synthetic Cloudflare release
+
+Cloudflare reported no account subscriptions. Imported one synthetic exam into the empty rejectionguard D1 catalog and deployed the isolated Pages build at https://rejectionguard.pages.dev on main via direct upload. No billing changes or GitHub push. Wrangler project creation failed, so the Pages API created the project. Typecheck, lint, formatting and Pages build passed. Bun passed 331 tests with one optional PostgreSQL skip.
+
+An initial catalog HTTP 522 cleared on retry. Production health, list, detail, changes, posts, rules, document metadata and alert configuration returned 200. Sync disabled. Chromium verified CSP and opened the synthetic post through the live catalog at widths 390 and 1366. The deployment-specific hostname a9c75a5d.rejectionguard.pages.dev failed the curl TLS handshake. Use the verified production hostname. No real exam was imported.
+
+## 2026-12-23 · Pilot publication check
+
+Both the main Pages hostname and the deployment hostname returned HTTP 200 for health and exams on recheck. The secondary TLS issue cleared. Both catalogs contained the synthetic demo only. No remote data changed during these checks.
+
+Job 1 revision 2 has a recorded approval and local publication. The read-only checker compared the published rules with the saved revision and ran synthetic cases using original evidence. Age, qualification and deadline failures were isolated. Signature background and category relaxation triggered manual review. The deadline boundary passed. Four baseline checks passed but the overall status remained REVIEW. Seven rules require manual interpretation. An in-memory D1 import verified 15 rules and metadata for both sources. The UPSC examination page listed no additional downloads during this check.
+
+Typecheck, lint, format check, Pages build and git diff whitespace check passed. Bun reported 331 passed, one optional PostgreSQL skip. Official scoring remains blocked by missing independent labels (0/5 held-out).
+
+## 2026-12-23 · Automatic catalog loading
+
+Removed the manual load step. The archive remains available during a request. A failed request offers Retry while preserving the search. Published entries appear first and the fictional demo is labelled separately. Updated the catalog instructions and browser regressions.
+
+Typecheck, lint, format check and Pages build passed. Bun reported 331 passing tests and one optional PostgreSQL skip. All 24 browser tests passed. A separate temporary Wrangler D1 import combined the approved local pilot and synthetic seed. Chromium at 390 and 1366 pixels showed three cards including the bundled SSC archive, no horizontal overflow, and no manual load button. The DSP post opened at both sizes. This check used local D1 only.
+
+## 2026-12-23 · Approved combined catalog release
+
+Verified the production DB binding and empty account subscriptions. Wrangler import output did not parse as JSON. A direct D1 read confirmed both published records before Pages deployment 8d0d02e5. The previous catalog release was 798b2878-e9d8-41d3-b98b-5b5812942c58. Chromium at 390 and 1366 pixels verified three automatic cards, no manual load button, no horizontal overflow and successful DSP post selection on https://rejectionguard.pages.dev. No GitHub push or plan change.
+
+## 2026-12-24 · Live-test fixes verified locally
+
+1. **Qualifications.** Added six education levels and an optional degree name in both forms. The engine normalizes known level labels and routes unmatched levels, conflicting degree names and uncertain equivalences to REVIEW. Explicit percentage, subject, completion and result-status checks still apply to matched credentials. Engine and desktop/mobile browser tests passed for B.Sc, B.A and B.Tech with Bachelor's. The initial suite caught an outdated diploma assertion. Updated that assertion and three synthetic expectations to REVIEW. The pilot rehearsal passed.
+2. **Report titles.** Used instruction text and type-specific labels for requirements and evidence. Desktop/mobile tests found the photograph instruction and no raw experience, document or generic manual headings. Checked all 15 pilot report headings with the Pages emulator, including photo capture, service, rank and conduct.
+3. **Automatic and manual checks.** Split PASS and FAIL results from REVIEW items. Manual ticks remain in memory with their report and never change the status. Engine tests passed for missing, 0, 47, 48 and 49 service months. Browser tests verified the 48-month minimum, the 47-month failure, one of four ticks, history navigation and reset on recheck. Service duration uses confirmed completed years and additional months at the stated cutoff. Rank and conduct remain manual.
+4. **Routes and refresh.** Added catalog, examination, preflight and report routes. The local server and Pages rewrite serve the app shell for exam paths. Local HTTP tests passed. Chromium back/forward and refresh passed. A temporary Wrangler D1 instance served the CBI pilot at 390 and 1366 pixels without horizontal overflow. Both restored the labelled result summary on reload. Browser history contains public references and individual result statuses, which can reveal outcomes. It excludes entered values, files, personalized feedback and ticks. A fresh report link without matching history requires a new check.
+5. **Coverage guidance.** Reworded the exam banner, report reminder and ExamReady guidance to explain which items to check against the notice. Both browser sizes passed the new guidance assertion.
+
+Typecheck, lint, formatting, the Pages production build including the Vite build, benchmark smoke and git diff whitespace checks passed. Bun reported 344 passed, 0 failed and one optional PostgreSQL connectivity test skipped. Playwright passed 26/26 desktop and mobile Chromium tests. All checks were local. No deployment, remote D1 update, commit or push.
+
+## 2026-12-24 · Approved Pages deployment
+
+Cloudflare confirmed production deployment 1dca0603 on rejectionguard.pages.dev with the existing D1 binding and no paid subscriptions. Uploaded the tested Pages build including the SPA rewrite. No remote D1 writes or GitHub push. Post-deployment requests from this environment repeatedly hit connection resets during TLS on the primary and deployment hostnames. Live browser verification remains inconclusive. The earlier browser and Wrangler results are local only.
+
+## 2026-12-24 · Enhancement 1
+
+Profile comparison runs locally for each published post. Added service years to the device profile and excluded them from sync. Tests exercise all three groups and absent inputs. Results cover profile criteria only.
+
+Typecheck, lint and Pages build passed. Bun reported 345 passed and one optional PostgreSQL skip. No deployment.
+
+## 2026-12-24 · Enhancement 2
+
+Added India-time countdowns and client-side ICS downloads on cards and details. Tests cover midnight, cutoff, application ranges, fee and exam dates, tentative status and line folding. Only recorded approved dates are exported.
+
+Typecheck, lint and Pages build passed. Bun reported 347 passed and one optional PostgreSQL skip. No deployment.
+
+## 2026-12-24 · Enhancement 3
+
+Added the version timeline, historical evidence links and Updated badges using the notice publication date in India. Tested the 14-day cutoff and missing history. Added a browser regression with two synthetic versions.
+
+Typecheck, lint and Pages build passed. Bun reported 348 passed and one optional PostgreSQL skip. No deployment.
+
+## 2026-12-24 · Enhancement 4
+
+Added the monthly calendar route, tentative and pending labels, approved date export and fallback for older empty catalogs. Tested monthly ordering, exclusion of pending rules and D1 output.
+
+Typecheck, lint and Pages build passed. Bun reported 349 passed and one optional PostgreSQL skip. No deployment.
+
+## 2026-12-24 · Enhancement 5
+
+Added a labelled synthetic preflight with an independent blank-form reset. Sample records use the normal form and validation path. Tested the form adapter and added browser coverage for archive and published flows.
+
+Typecheck, lint and Pages build passed. Bun reported 350 passed and one optional PostgreSQL skip. No deployment.
+
+## 2026-12-24 · Enhancement 6
+
+Added readable exam paths, legacy hash and ID replacements, route suffix preservation and ID fallback for collisions. Tested the CBI slug and ambiguous codes. The preceding desktop/mobile suite passed 32 tests including zero requests during profile matching, timeline comparisons and synthetic reset.
+
+Typecheck, lint and Pages build passed. Bun reported 351 passed and one optional PostgreSQL skip. No deployment.
+
+## 2026-12-24 · Enhancement 7
+
+Added How we verify using current public metadata, excluding the demo. Tests separate quote verification from approval and reject invalid benchmark ratios. No benchmark JSON was present under evidence/benchmarks. Results are reported as not yet measured.
+
+Typecheck, lint and Pages build passed. Bun reported 353 passed and one optional PostgreSQL skip. No deployment.
+
+## 2026-12-24 · Combined branch verification
+
+The first local Pages smoke test found an HTTP 308 from /calendar to home. Removed the explicit index rewrite from the build and used the Pages SPA fallback. Rebuilt and verified /calendar, /how-we-verify, the CBI slug and its sample report in the local Pages and D1 emulator at 390 and 1366 pixels. Both layouts fit without horizontal scrolling. The local pilot showed 15 published rules, 15 recorded approvals and a 100% verified-quotation rate. No benchmark results were available. These figures describe the pilot records only.
+
+Final typecheck, lint, format check, Pages build and whitespace checks passed. Bun reported 353 passed, 0 failed and one optional PostgreSQL skip. All 36 desktop and mobile browser tests passed. The smoke benchmark reported zero incorrect passes. Legacy redirects, browser downloads, profile network isolation, missing profile inputs, synthetic record reset and historical page references were exercised. Branch feature/exam-discovery retains the existing uncommitted workspace changes. No remote data changes, deployment, commit or push.

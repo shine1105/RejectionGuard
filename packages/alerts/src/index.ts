@@ -5,7 +5,14 @@ export const profileSchema = z.strictObject({
   dateOfBirth: z.iso.date().optional(),
   category: z.enum(['ur', 'obc', 'sc', 'st', 'ews', 'pwd']).optional(),
   qualification: z
-    .enum(['secondary', 'higher secondary', 'bachelor', 'master'])
+    .enum([
+      'secondary',
+      'higher secondary',
+      'bachelor',
+      'master',
+      'diploma',
+      'doctorate',
+    ])
     .optional(),
   completedOn: z.iso.date().optional(),
 });

@@ -35,7 +35,12 @@ export async function compileNext(
   });
   const key = sha256(identity);
   store.compilation.enqueue(key, identity, now());
-  const lease = store.compilation.claim(key, now(), leaseMs, skipReadyDocuments);
+  const lease = store.compilation.claim(
+    key,
+    now(),
+    leaseMs,
+    skipReadyDocuments,
+  );
   if (!lease) return;
   const lost = new AbortController();
   const extractSignal = AbortSignal.any([

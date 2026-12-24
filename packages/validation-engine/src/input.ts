@@ -4,7 +4,8 @@ import type { CheckResult, Rule } from '@rejectionguard/rule-schema';
 const text = z.string().min(1).regex(/\S/);
 const date = z.iso.date();
 const qualificationSchema = z.strictObject({
-  level: text,
+  level: z.string(),
+  degreeName: z.string().optional(),
   completedOn: date.optional(),
   subjects: z.array(text).optional(),
   percent: z.number().min(0).max(100).optional(),
@@ -87,6 +88,9 @@ export const applicantSchema = z.strictObject({
   dateOfBirth: date.optional(),
   categories: z.array(text).optional(),
   categoriesConfirmed: z.boolean().optional(),
+  service: z
+    .array(z.strictObject({ ruleId: text, months: z.int().nonnegative() }))
+    .optional(),
   qualifications: z.array(qualificationSchema).optional(),
   certificates: z.array(certificateSchema).optional(),
   certificateInventoryConfirmed: z.boolean().optional(),

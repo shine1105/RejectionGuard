@@ -4,6 +4,7 @@ export default [
   {
     ignores: [
       '**/dist/**',
+      '.wrangler/**',
       'apps/web/public/local-runtime/**',
       'test-results/**',
       'playwright-report/**',

@@ -1,0 +1,15 @@
+{
+  "id": "invalid-age",
+  "type": "age",
+  "minAge": "18",
+  "maxAge": 30,
+  "cutoffDate": "2027-02-29",
+  "evidence": {
+    "sourceDocumentId": "synthetic-notice",
+    "page": 0,
+    "quote": " "
+  },
+  "verified": false,
+  "confidence": 1.1,
+  "reviewStatus": "unknown"
+}

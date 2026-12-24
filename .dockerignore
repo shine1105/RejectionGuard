@@ -12,3 +12,7 @@ apps/web/public/local-runtime
 test-results
 playwright-report
 **/.DS_Store
+**/*.test.ts
+**/fixtures/
+tests/
+playwright.config.ts

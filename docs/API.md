@@ -6,7 +6,7 @@ Returns HTTP 200 and `{"status":"ok"}` when the API process can serve requests.
 
 ## Alert sync and subscription API
 
-`/api/v1/alerts/config` returns the configured VAPID public key or `null`. Post an empty JSON object to `/api/v1/alerts/account` to create a private account. The response returns its sync key and revision-zero preferences.
+`/api/v1/alerts/config` returns `syncEnabled` and the configured VAPID `publicKey` or `null`. Only `ALERTS_SYNC_ENABLED=true` enables sync. When disabled, all other alert routes return HTTP 403. Post an empty JSON object to `/api/v1/alerts/account` to create a private account. The response returns its sync key and revision-zero preferences.
 
 Use `Authorization: Bearer <sync-key>` for the remaining operations:
 

@@ -1,3 +1,4 @@
+import { ruleTitle } from '../preflight/catalog';
 import type {
   CheckResult,
   DocumentPreparation,
@@ -27,7 +28,7 @@ export function preparationPlan(rules: Rule[], post: string) {
     if (rule.postCode && rule.postCode !== post) continue;
     if (!rule.verified || rule.reviewStatus !== 'approved') {
       manual.push({
-        title: 'Unverified ' + rule.type + ' requirement',
+        title: 'Check the notice: ' + ruleTitle(rule),
         evidence: rule.evidence,
       });
       continue;

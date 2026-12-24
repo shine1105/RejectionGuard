@@ -1,8 +1,17 @@
 import { useRef, useState, type FormEvent } from 'react';
-import type { Applicant } from '@rejectionguard/validation-engine';
+import {
+  educationLevel,
+  educationLevels,
+  type Applicant,
+} from '@rejectionguard/validation-engine';
 import type { Rule } from '@rejectionguard/rule-schema';
 import { inspectImage } from '@rejectionguard/image-checker';
 import { confirmedApplicant, formPlan, identityLabels } from './form-plan';
+
+function levelLabel(value: string) {
+  const level = educationLevel(value);
+  return level ? educationLevels[level] : value;
+}
 
 const imagesLabels = {
   photo: 'Photograph',
@@ -12,18 +21,22 @@ const imagesLabels = {
 type ImageKind = keyof typeof imagesLabels;
 
 export function PublishedForm({
+  sample,
+  formRef,
   rules,
   post,
   hidden,
   onRun,
 }: {
+  sample: boolean;
+  formRef: React.RefObject<HTMLFormElement | null>;
   rules: Rule[];
   post: string;
   hidden: boolean;
   onRun: (applicant: Applicant) => void;
 }) {
   const [categories, setCategories] = useState<string[]>([]);
-  const [confirmed, setConfirmed] = useState(false);
+  const [confirmed, setConfirmed] = useState(sample);
   const [images, setImages] = useState<NonNullable<Applicant['images']>>({});
   const [pending, setPending] = useState<Partial<Record<ImageKind, boolean>>>(
     {},
@@ -35,6 +48,7 @@ export function PublishedForm({
     plan.dateOfBirth ||
     plan.applicationFields.length ||
     plan.categories.length ||
+    plan.experience.length ||
     plan.qualifications.length ||
     plan.certificates.length ||
     plan.documents.length ||
@@ -81,6 +95,7 @@ export function PublishedForm({
 
   return (
     <form
+      ref={formRef}
       className={hidden ? 'hidden' : 'rg-panel rg-stack'}
       onSubmit={submit}
       onChange={(event) => {
@@ -95,13 +110,21 @@ export function PublishedForm({
       {plan.dateOfBirth && (
         <label className="rg-field">
           Application date of birth
-          <input type="date" name="dateOfBirth" />
+          <input
+            type="date"
+            name="dateOfBirth"
+            defaultValue={sample ? '1995-01-02' : undefined}
+          />
         </label>
       )}
       {plan.applicationFields.map((field) => (
         <label className="rg-field" key={field}>
           Application {identityLabels[field].toLowerCase()}
-          <input name={'application:' + field} maxLength={256} />
+          <input
+            name={'application:' + field}
+            defaultValue={sample ? 'Mira Synthetic' : undefined}
+            maxLength={256}
+          />
         </label>
       ))}
       {plan.categories.length > 0 && (
@@ -134,6 +157,7 @@ export function PublishedForm({
           <label className="rg-checkline">
             <input
               name="no-category"
+              defaultChecked={sample}
               type="checkbox"
               onChange={(event) => {
                 if (event.target.checked) setCategories([]);
@@ -148,12 +172,68 @@ export function PublishedForm({
           <input name={key} type="checkbox" /> {condition}
         </label>
       ))}
+      {plan.experience.map((rule) => (
+        <fieldset key={rule.id} className="rg-stack">
+          <legend>
+            Qualifying service
+            {rule.completedBy ? ' as of ' + rule.completedBy : ''}
+          </legend>
+          <p>{rule.requirement}</p>
+          <div className="rg-fields">
+            <label className="rg-field">
+              Years of service
+              <input
+                name={'years:' + rule.id}
+                defaultValue={sample ? '5' : undefined}
+                type="number"
+                inputMode="numeric"
+                min="0"
+                max="120"
+                step="1"
+                placeholder="Completed years"
+              />
+            </label>
+            <label className="rg-field">
+              Additional months
+              <select name={'months:' + rule.id}>
+                {Array.from({ length: 12 }, (_, i) => (
+                  <option key={i} value={i}>
+                    {i}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <p className="rg-meta">
+            Enter 0 years for less than a year. Leave years blank if unsure.
+          </p>
+        </fieldset>
+      ))}
       {plan.qualifications.map((rule) => (
         <fieldset className="rg-stack min-w-0" key={rule.id}>
-          <legend>Qualification requirement · {rule.level}</legend>
+          <legend>Qualification requirement · {levelLabel(rule.level)}</legend>
           <label className="rg-field">
             Qualification held
-            <input name={'qualification:' + rule.id} maxLength={256} />
+            <select
+              name={'qualification:' + rule.id}
+              defaultValue={sample ? 'bachelor' : undefined}
+            >
+              <option value="">Choose a level or leave for review</option>
+              {Object.entries(educationLevels).map(([value, label]) => (
+                <option value={value} key={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="rg-field">
+            Degree name (optional)
+            <input
+              name={'degree:' + rule.id}
+              defaultValue={sample ? 'B.Sc' : undefined}
+              maxLength={256}
+              placeholder="B.Sc, B.A or B.Tech"
+            />
           </label>
           {!!rule.acceptedQualifications?.length && (
             <p>
@@ -163,7 +243,11 @@ export function PublishedForm({
           {rule.completedBy && (
             <label className="rg-field">
               Qualification completion date
-              <input type="date" name={'completion:' + rule.id} />
+              <input
+                type="date"
+                name={'completion:' + rule.id}
+                defaultValue={sample ? '2017-05-30' : undefined}
+              />
             </label>
           )}
           {!!rule.subjects?.length && (
@@ -181,12 +265,16 @@ export function PublishedForm({
                 max="100"
                 step="any"
                 name={'percent:' + rule.id}
+                defaultValue={sample ? '75' : undefined}
               />
             </label>
           )}
           <label className="rg-field">
             Result status
-            <select name={'result:' + rule.id}>
+            <select
+              name={'result:' + rule.id}
+              defaultValue={sample ? 'issued' : undefined}
+            >
               <option value="">Choose result status</option>
               <option value="issued">Issued</option>
               <option value="awaiting">Awaiting result</option>

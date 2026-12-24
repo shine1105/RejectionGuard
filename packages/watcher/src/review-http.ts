@@ -64,9 +64,9 @@ function jobPage(store: WatcherStore, id: number) {
       sourceId === document.id ? document : store.show(sourceId),
     ]),
   );
-  const candidateEvidence = (rules: Rule[]) =>
+  const candidateEvidence = (rules: Rule[], editable = false) =>
     rules
-      .map((rule) => {
+      .map((rule, index) => {
         const evidence = rule.evidence;
         const cited = sources.get(evidence.sourceDocumentId);
         const page = cited?.pages.find((entry) => entry.page === evidence.page);
@@ -88,6 +88,12 @@ function jobPage(store: WatcherStore, id: number) {
             : 'Quotation needs correction') +
           ' · review status ' +
           escape(rule.reviewStatus) +
+          '<pre>' +
+          escape(json({ ...rule, evidence: undefined })) +
+          '</pre>' +
+          (editable
+            ? `<label>Decision for ${escape(rule.id)} <select name="decision-${index}">${['pending', 'approved', 'rejected'].map((value) => `<option${rule.reviewStatus === value ? ' selected' : ''}>${value}</option>`).join('')}</select></label>`
+            : '') +
           '<blockquote>' +
           escape(evidence.quote) +
           '</blockquote>' +
@@ -133,8 +139,18 @@ function jobPage(store: WatcherStore, id: number) {
   return html(
     document.title,
     `<p><a href="/">Compilation jobs</a></p>${summary}${source}${status}
-    <h2>Rules in this draft</h2><ul>${candidateEvidence(workingRules) || '<li>No valid candidates were extracted.</li>'}</ul>
+    <h2>Rules in this draft</h2>${
+      savedSnapshot && !published
+        ? `<form method="post" action="${url}/preview">
+    <input type="hidden" name="revision" value="${draft.review?.revision}">
+    <input type="hidden" name="mode" value="decisions">
+    <p>Check each rule against its linked page. Leave uncertain rules pending. Use the separate JSON editor for corrections after saving your decisions.</p>
+    <ul>${candidateEvidence(workingRules, true)}</ul>
+    <button>Save decisions and preview</button></form>`
+        : `<ul>${candidateEvidence(workingRules) || '<li>No valid candidates were extracted.</li>'}</ul>`
+    }
     ${prior.length ? '<details><summary>Evidence from the current published version</summary><ul>' + candidateEvidence(prior) + '</ul></details>' : ''}
+    ${savedSnapshot ? '<details><summary>Original compiler candidates before draft edits</summary><pre>' + escape(json(draft.rules)) + '</pre></details>' : ''}
     <details><summary>Compiler conflicts and rejections</summary><pre>${escape(json({ conflicts: draft.conflicts, rejected: draft.rejected }))}</pre></details>
     <h2>Recorded approvals</h2><ul>${existing || '<li>No approval recorded.</li>'}</ul>
     ${
@@ -221,7 +237,24 @@ export function reviewHandler(
         if (!store.compilation.retry(id, Date.now()))
           throw new Error('Only failed, unpublished jobs can be retried.');
       } else if (action === 'preview' || action === 'approve') {
-        const raw = fields.get('snapshot') ?? '';
+        let raw = fields.get('snapshot') ?? '';
+        if (action === 'preview' && fields.get('mode') === 'decisions') {
+          const saved = store.compilationReview(id)?.savedSnapshot;
+          if (!saved || fields.has('snapshot'))
+            throw new Error('Reopen the saved draft.');
+          raw = JSON.stringify({
+            ...saved,
+            rules: saved.rules.map((rule, index) => {
+              const values = fields.getAll('decision-' + index);
+              if (
+                values.length !== 1 ||
+                !['pending', 'approved', 'rejected'].includes(values[0])
+              )
+                throw new Error('Choose one valid decision per rule.');
+              return { ...rule, reviewStatus: values[0] };
+            }),
+          });
+        }
         if (raw.length > 200_000)
           throw new Error('Snapshot exceeds the review form limit.');
         const snapshot: unknown = JSON.parse(raw);

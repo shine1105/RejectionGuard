@@ -1,0 +1,9 @@
+name = "rejectionguard"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "./apps/web/dist"
+
+# Local emulator only. Use a separate ignored production configuration.
+[[d1_databases]]
+binding = "DB"
+database_name = "rejectionguard"
+database_id = "00000000-0000-0000-0000-000000000000"

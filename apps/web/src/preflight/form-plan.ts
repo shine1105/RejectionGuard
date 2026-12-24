@@ -102,6 +102,9 @@ export function formPlan(rules: Rule[], post: string, categories: string[]) {
           .filter(Boolean),
       ),
     ),
+    experience: active
+      .filter((rule) => rule.type === 'experience')
+      .filter((rule) => rule.minMonths !== undefined),
     qualifications,
     certificates: names.map((name) => {
       const rules = applicableCertificates.filter(
@@ -155,6 +158,19 @@ export function confirmedApplicant(
     categories: categories.length ? categories : undefined,
     categoriesConfirmed: categories.length > 0 || fields.has('no-category'),
     images,
+    service: plan.experience.flatMap((rule) => {
+      const years = text('years:' + rule.id);
+      const months = Number(text('months:' + rule.id) ?? 0);
+      if (
+        !years ||
+        !/^\d+$/.test(years) ||
+        !Number.isInteger(months) ||
+        months < 0 ||
+        months > 11
+      )
+        return [];
+      return [{ ruleId: rule.id, months: Number(years) * 12 + months }];
+    }),
     qualifications: plan.qualifications.flatMap((rule) => {
       const level = text('qualification:' + rule.id);
       if (!level) return [];
@@ -164,6 +180,7 @@ export function confirmedApplicant(
       return [
         {
           level,
+          degreeName: text('degree:' + rule.id),
           completedOn: text('completion:' + rule.id),
           subjects: text('subjects:' + rule.id)
             ?.split(',')

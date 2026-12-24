@@ -49,12 +49,12 @@ function denied(context: Context) {
 export function registerAlerts(app: Hono) {
   app.use(`${routes}/*`, async (context, next) => {
     context.header('Cache-Control', 'no-store');
-    if (process.env.ALERTS_SYNC_ENABLED === 'false') {
+    if (process.env.ALERTS_SYNC_ENABLED !== 'true') {
       if (
         context.req.path === `${routes}/config` &&
         context.req.method === 'GET'
       )
-        return context.json({ publicKey: null });
+        return context.json({ syncEnabled: false, publicKey: null });
       return context.json({ error: 'Alert synchronization is disabled.' }, 403);
     }
     await next();
@@ -68,7 +68,7 @@ export function registerAlerts(app: Hono) {
     }),
   );
   app.get(`${routes}/config`, (context) =>
-    context.json({ publicKey: vapid()?.publicKey ?? null }),
+    context.json({ syncEnabled: true, publicKey: vapid()?.publicKey ?? null }),
   );
   app.post(`${routes}/account`, async (context) => {
     if (!z.strictObject({}).safeParse(await body(context)).success)

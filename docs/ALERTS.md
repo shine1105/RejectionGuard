@@ -4,7 +4,7 @@ Open **Eligibility and alerts** in the app. Save a profile to compare age and qu
 
 ## Optional sync and Web Push
 
-1. Start the API and web app. The web dev server forwards `/api` to `127.0.0.1:3000`.
+1. For a private local test, set `ALERTS_SYNC_ENABLED=true` in the ignored root `.env` and restart with `bun run dev`. The default keeps sync off. The web dev server forwards `/api` to `127.0.0.1:3000`.
 2. Create a sync key in **Sync and notifications**. Choose **Sync watchlist and settings** to copy the selected exams and preferences to the server. To connect another device, enter the key there. Choose **Load synced settings** on a connected device to pull changes. Anyone with the key controls that account and can read its synchronized settings.
 3. To use Web Push, run `bun run alerts:keys` locally and put the generated keys in the root `.env`. Set `VAPID_SUBJECT` to a contact URI such as `mailto:ops@example.test`. Keep the private key in that environment file. Use localhost or HTTPS for browser push.
 4. Choose **Enable Web Push** and grant permission in the browser. Run `bun run alerts:serve` for delivery every five minutes, or `bun run alerts:deliver` for one pass. Run the watcher separately to discover official changes.

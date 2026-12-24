@@ -191,6 +191,31 @@
   border-radius: 0.95rem;
   padding: clamp(1rem, 3vw, 1.5rem);
 }
+.catalog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.catalog-tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  margin-right: 0.55rem;
+  border-radius: 2rem;
+  background: #eef1f6;
+  color: #45536a;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.catalog-tag[data-kind='published'] {
+  background: #def7ec;
+  color: #116047;
+}
+.catalog-tag[data-kind='demo'] {
+  background: #eeecff;
+  color: #473597;
+}
 .rg-exam-card {
   display: grid;
   gap: 1rem;

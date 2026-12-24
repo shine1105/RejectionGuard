@@ -1,5 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import { AlertPanel } from './alerts/AlertPanel';
+import { Verify } from './Verify';
+import { Calendar } from './Calendar';
+import { Timeline, updated } from './Timeline';
+import { Schedule } from './Schedule';
+import { useMemo, useEffect, useRef, useState } from 'react';
+import { compareProfile } from './eligibility';
+import { AlertPanel, localProfile } from './alerts/AlertPanel';
 import { Vault } from './local/VaultPanel';
 import { LocalTools } from './local/LocalTools';
 import {
@@ -9,41 +14,54 @@ import {
   type Examination,
 } from './preflight/catalog';
 import { ExamReady } from './preparation/ExamReady';
-import { Preflight, RuleEvidence, type Report } from './preflight/Preflight';
-import { loadPublished, resolveEvidence } from './preflight/published';
+import { historySummary, restoreSummary } from './preflight/report-history';
+import {
+  ReportView,
+  Preflight,
+  RuleEvidence,
+  type Report,
+} from './preflight/Preflight';
+import {
+  examPath,
+  matchesRoute,
+  loadPublished,
+  resolveEvidence,
+} from './preflight/published';
 
 function Catalog({ onOpen }: { onOpen: (exam: Examination) => void }) {
+  const [matches, setMatches] = useState<ReturnType<typeof compareProfile>>();
   const [search, setSearch] = useState('');
   const [authority, setAuthority] = useState('');
   const [status, setStatus] = useState('all');
   const [published, setPublished] = useState<Examination[]>([]);
-  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const request = useRef<AbortController>(undefined);
-  useEffect(() => () => request.current?.abort(), []);
-  const catalog = [...examinations, ...published];
+  useEffect(() => {
+    void load();
+    return () => request.current?.abort();
+  }, []);
+  const isDemo = (exam: Examination) => exam.code === 'synthetic-demo';
+  const catalog = [
+    ...published.filter((exam) => !isDemo(exam)),
+    ...examinations,
+    ...published.filter(isDemo),
+  ];
   const now = Date.now();
 
   async function load() {
     const controller = new AbortController();
     request.current = controller;
-    setBusy(true);
-    setMessage('');
-    setPublished([]);
+    setLoading(true);
+    setFailed(false);
     try {
       const entries = await loadPublished(controller.signal);
-      if (controller.signal.aborted) return;
-      setPublished(entries);
-      setMessage(
-        entries.length ? '' : 'No published examinations are available.',
-      );
+      if (!controller.signal.aborted) setPublished(entries);
     } catch {
-      if (!controller.signal.aborted)
-        setMessage(
-          'Published examinations could not be loaded. You can retry or use the archived catalog.',
-        );
+      if (!controller.signal.aborted) setFailed(true);
     } finally {
-      if (!controller.signal.aborted) setBusy(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
   }
 
@@ -68,12 +86,14 @@ function Catalog({ onOpen }: { onOpen: (exam: Examination) => void }) {
       exam.title,
       exam.code,
       exam.authority,
+      ...(isDemo(exam) ? ['Demo'] : []),
       ...exam.posts.map(({ title }) => title),
     ].some((value) =>
       value.toLowerCase().includes(search.trim().toLowerCase()),
     );
-    const applicationStatus =
-      exam.version !== undefined
+    const applicationStatus = isDemo(exam)
+      ? 'demo'
+      : exam.version !== undefined
         ? 'published'
         : Date.parse(exam.deadline ?? '') < now
           ? 'archived'
@@ -97,6 +117,9 @@ function Catalog({ onOpen }: { onOpen: (exam: Examination) => void }) {
             evidence behind each check.
           </p>
           <div className="rg-actions">
+            <a className="rg-button hero-secondary" href="/calendar">
+              Exam calendar
+            </a>
             <a className="rg-button hero-secondary" href="#examinations">
               Browse examinations
             </a>
@@ -116,17 +139,83 @@ function Catalog({ onOpen }: { onOpen: (exam: Examination) => void }) {
         id="examinations"
         aria-labelledby="catalog-title"
       >
-        <h2 id="catalog-title">Examinations</h2>
-        <button
-          className="rg-button secondary self-start"
-          type="button"
-          onClick={() => void load()}
-          disabled={busy}
-        >
-          Load published examinations
-        </button>
-        {busy && <p role="status">Loading public notice data…</p>}
-        {message && <p role="status">{message}</p>}
+        <div className="catalog-heading">
+          <h2 id="catalog-title">Examinations</h2>
+          <a className="rg-link" href="/how-we-verify">
+            How we verify
+          </a>
+          <span role="status" className="rg-meta">
+            {loading
+              ? 'Checking for notices…'
+              : busy
+                ? 'Opening examination…'
+                : visible.length === catalog.length
+                  ? catalog.length + ' available'
+                  : visible.length + ' of ' + catalog.length}
+          </span>
+        </div>
+        {failed && (
+          <div className="rg-note catalog-heading">
+            <span role="status">
+              Published examinations could not be loaded. Archived exams are
+              still available.
+            </span>
+            <button
+              type="button"
+              className="rg-button secondary"
+              onClick={() => void load()}
+            >
+              Retry
+            </button>
+          </div>
+        )}
+        <div className="rg-actions">
+          <button
+            className="rg-button"
+            disabled={!published.length}
+            onClick={() =>
+              setMatches(
+                matches ? undefined : compareProfile(published, localProfile()),
+              )
+            }
+          >
+            {matches ? 'Hide eligibility' : 'Check all exams'}
+          </button>
+          <a className="rg-link" href="#alerts">
+            Edit local profile
+          </a>
+        </div>
+        {matches && (
+          <section className="rg-panel rg-stack">
+            <h2>Profile matches</h2>
+            <p>
+              Based on your saved profile only. Check dates, service cutoffs and
+              documents separately. Missing details need review.
+            </p>
+            {['Eligible', 'Review', 'Not eligible'].map((group) => {
+              const rows = matches.filter((m) => m.group === group);
+              return (
+                <section key={group} className="rg-stack">
+                  <h3>
+                    {group} ({rows.length})
+                  </h3>
+                  {rows.map(({ exam, post, reasons }) => (
+                    <div key={exam.id + ':' + post.code}>
+                      <a className="rg-link" href={examPath(exam)}>
+                        {exam.title} · {post.title}
+                      </a>
+                      <ul>
+                        {reasons.map((reason) => (
+                          <li key={reason}>{reason}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </section>
+              );
+            })}
+          </section>
+        )}
         <div className="rg-fields catalog-filters">
           <label>
             Search examinations
@@ -152,15 +241,16 @@ function Catalog({ onOpen }: { onOpen: (exam: Examination) => void }) {
             </select>
           </label>
           <label>
-            Application status
+            Exam type
             <select
               value={status}
               onChange={(event) => setStatus(event.target.value)}
             >
-              <option value="all">All applications</option>
+              <option value="all">All exams</option>
               <option value="active">Open or upcoming</option>
               <option value="archived">Archived</option>
               <option value="published">Published notices</option>
+              {published.some(isDemo) && <option value="demo">Demo</option>}
             </select>
           </label>
         </div>
@@ -175,17 +265,49 @@ function Catalog({ onOpen }: { onOpen: (exam: Examination) => void }) {
             >
               <div className="rg-stack">
                 <p className="rg-meta">
-                  {exam.code} ·{' '}
-                  {exam.version !== undefined
-                    ? 'Published version ' + exam.version
-                    : Date.parse(exam.deadline ?? '') < now
-                      ? 'Archived'
-                      : 'Open or upcoming'}
+                  <span
+                    className="catalog-tag"
+                    data-kind={
+                      isDemo(exam)
+                        ? 'demo'
+                        : exam.version !== undefined
+                          ? 'published'
+                          : 'archive'
+                    }
+                  >
+                    {isDemo(exam)
+                      ? 'Demo'
+                      : exam.version !== undefined
+                        ? 'Published'
+                        : Date.parse(exam.deadline ?? '') < now
+                          ? 'Archived'
+                          : 'Open or upcoming'}
+                  </span>
+                  {!isDemo(exam) &&
+                    (exam.version === undefined ? exam.code : exam.authority)}
                 </p>
                 <h3>{exam.title}</h3>
+                {updated(exam) && (
+                  <span className="catalog-tag" data-kind="published">
+                    Updated
+                  </span>
+                )}
+                <Schedule exam={exam} />
                 <p>
-                  {exam.authority} · Published {displayDate(exam.published)}
+                  {isDemo(exam)
+                    ? 'Practice with fictional requirements. No real application.'
+                    : (exam.version === undefined
+                        ? exam.authority + ' · '
+                        : '') +
+                      'Published ' +
+                      displayDate(exam.published)}
                 </p>
+                {exam.code === 'cbi-dsp-ldce-2027' && (
+                  <p className="rg-meta">
+                    CBI departmental candidates only. Some conditions need
+                    manual review.
+                  </p>
+                )}
               </div>
               <button
                 className="rg-button secondary"
@@ -197,7 +319,7 @@ function Catalog({ onOpen }: { onOpen: (exam: Examination) => void }) {
               </button>
             </article>
           ))}
-          {!visible.length && (
+          {!loading && !visible.length && (
             <p role="status" className="rg-panel">
               No examinations match these filters.
             </p>
@@ -210,17 +332,21 @@ function Catalog({ onOpen }: { onOpen: (exam: Examination) => void }) {
 }
 
 function ExaminationDetail({
+  initialPost,
   exam,
   onStart,
+  onSample,
   onPrepare,
   onBack,
 }: {
   exam: Examination;
+  initialPost?: string;
+  onSample: (post: string) => void;
   onStart: (post: string) => void;
   onPrepare: (post: string) => void;
   onBack: () => void;
 }) {
-  const [post, setPost] = useState(exam.posts[0]?.code ?? '');
+  const [post, setPost] = useState(initialPost ?? exam.posts[0]?.code ?? '');
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     heading.current?.focus();
@@ -260,10 +386,11 @@ function ExaminationDetail({
             </div>
           )}
         </dl>
+        <Schedule exam={exam} rules={rules} />
         <p className="rg-note">
           {exam.version === undefined
             ? 'This archived snapshot contains selected rules from the original notice. Check for later changes.'
-            : 'Coverage for this published version has not been confirmed. Return to the catalog and reload published examinations to check for updates.'}
+            : 'We can check some requirements automatically. Your report lists what you need to confirm yourself. Read the full notice for any other conditions.'}
         </p>
         <a
           className="rg-link self-start"
@@ -304,6 +431,13 @@ function ExaminationDetail({
             Start preflight
           </button>
           <button
+            type="button"
+            className="rg-button secondary"
+            onClick={() => onSample(post)}
+          >
+            Try with sample applicant
+          </button>
+          <button
             className="rg-button secondary"
             type="button"
             onClick={() => onPrepare(post)}
@@ -312,6 +446,7 @@ function ExaminationDetail({
           </button>
         </div>
       </section>
+      <Timeline key={exam.id + exam.version} exam={exam} />
       <section className="rg-panel rg-stack" aria-labelledby="evidence-title">
         <h2 id="evidence-title">Requirements and evidence</h2>
         {rules.map((rule) => (
@@ -322,6 +457,49 @@ function ExaminationDetail({
   );
 }
 
+type View = 'detail' | 'preflight' | 'report' | 'kit';
+function readRoute() {
+  const legacy = location.hash.match(
+    /^#\/?exams?\/([^/?#]+)(?:\/(preflight|report))?$/u,
+  );
+  if (legacy && location.pathname === '/')
+    history.replaceState(
+      history.state,
+      '',
+      '/exams/' + legacy[1] + (legacy[2] ? '/' + legacy[2] : ''),
+    );
+  const match = /^\/exams\/([^/]+)(?:\/(preflight|report))?\/?$/u.exec(
+    location.pathname,
+  );
+  let id = '';
+  if (match)
+    try {
+      id = decodeURIComponent(match[1]);
+    } catch {
+      /* Show an invalid link below. */
+    }
+  const view: View =
+    location.hash === '#prepare'
+      ? 'kit'
+      : match?.[2] === 'report'
+        ? 'report'
+        : match?.[2] === 'preflight'
+          ? 'preflight'
+          : 'detail';
+  return {
+    id,
+    view,
+    panel: location.hash,
+    verify: location.pathname === '/how-we-verify',
+    calendar: location.pathname === '/calendar',
+    invalid: !id && location.pathname !== '/',
+    post: history.state?.post as string | undefined,
+    sample: history.state?.sample === true,
+    summary: history.state?.summary as unknown,
+    key: history.state?.key as string | undefined,
+  };
+}
+
 export function App() {
   const navigation = useRef<HTMLDialogElement>(null);
 
@@ -329,40 +507,131 @@ export function App() {
     navigation.current?.close();
   }
 
-  const [exam, setExam] = useState<Examination>();
-  const [session, setSession] = useState<{ post: string; kit?: boolean }>();
+  const [route, setRoute] = useState(readRoute);
+  const [loaded, setExam] = useState<Examination>();
+  const [failure, setFailure] = useState('');
+  const [attempt, retry] = useState(0);
   const [checked, setChecked] = useState<{
     exam: Examination;
     post: string;
     report: Report;
+    key: string;
   }>();
-  const [panel, setPanel] = useState(() => window.location.hash);
+  const { id, panel, view } = route;
+  const exam = loaded && matchesRoute(loaded, id) ? loaded : undefined;
+  const post =
+    exam?.posts.find((p) => p.code === route.post)?.code ??
+    exam?.posts[0]?.code ??
+    '';
+  const session =
+    exam && view !== 'detail' ? { post, kit: view === 'kit' } : undefined;
+  const restored = useMemo(
+    () =>
+      exam && view === 'report'
+        ? restoreSummary(exam, post, route.summary)
+        : undefined,
+    [exam, post, route.summary, view],
+  );
+  const report =
+    checked?.exam === exam &&
+    checked?.post === post &&
+    checked?.key === route.key
+      ? checked?.report
+      : undefined;
+
   useEffect(() => {
-    function navigate() {
-      const hash = window.location.hash;
-      setPanel(hash);
-      if (hash === '#alerts' || hash === '#vault') {
-        setSession(undefined);
-        setExam(undefined);
-        setChecked(undefined);
+    function sync() {
+      setRoute(readRoute());
+    }
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
+  }, []);
+  useEffect(() => {
+    setFailure('');
+    if (!id) {
+      setExam(undefined);
+      setChecked(undefined);
+      return;
+    }
+    if (exam) {
+      if (id !== exam.slug && exam.slug) {
+        const suffix =
+          view === 'report' || view === 'preflight' ? '/' + view : '';
+        history.replaceState(
+          history.state,
+          '',
+          examPath(exam) + suffix + location.search + location.hash,
+        );
+        setRoute(readRoute());
+      }
+      return;
+    }
+    const controller = new AbortController();
+    const { signal } = controller;
+    async function restore() {
+      const archived = examinations.find((item) => matchesRoute(item, id));
+      if (archived) {
+        setExam(archived);
+        return;
+      }
+      try {
+        const found = (await loadPublished(signal)).find((item) =>
+          matchesRoute(item, id),
+        );
+        if (!found) {
+          if (!signal.aborted) setFailure('This examination is unavailable.');
+          return;
+        }
+        const evidenceSources = await resolveEvidence(found, signal);
+        if (!signal.aborted) setExam({ ...found, evidenceSources });
+      } catch {
+        if (!signal.aborted) setFailure('Could not load the examination.');
       }
     }
-    window.addEventListener('hashchange', navigate);
-    return () => window.removeEventListener('hashchange', navigate);
-  }, []);
+    void restore();
+    return () => controller.abort();
+  }, [id, exam, attempt]);
 
-  function catalog() {
-    if (['#alerts', '#vault'].includes(window.location.hash))
-      window.history.replaceState(
-        null,
-        '',
-        window.location.pathname + window.location.search,
-      );
-    setPanel('');
-    setSession(undefined);
-    setExam(undefined);
-    setChecked(undefined);
+  function go(
+    target?: Examination,
+    screen: View = 'detail',
+    chosen?: string,
+    key?: string,
+    result?: Report,
+    sample = false,
+    runOnce = false,
+  ) {
+    const path = target ? examPath(target) : '/';
+    const suffix =
+      screen === 'kit' ? '#prepare' : screen === 'detail' ? '' : '/' + screen;
+    const next = path + suffix;
+    const method =
+      next === location.pathname + location.hash ? 'replaceState' : 'pushState';
+    history[method](
+      {
+        sample,
+        runOnce,
+        post: chosen,
+        key,
+        summary:
+          target && result
+            ? historySummary(target, chosen ?? '', result)
+            : undefined,
+      },
+      '',
+      next,
+    );
+    setExam(target);
+    setRoute(readRoute());
     window.scrollTo(0, 0);
+  }
+  function catalog() {
+    setChecked(undefined);
+    go();
   }
   return (
     <>
@@ -418,6 +687,8 @@ export function App() {
               >
                 Examinations
               </button>
+              <a href="/how-we-verify">How we verify</a>
+              <a href="/calendar">Exam calendar</a>
               <a href="#alerts" onClick={closeNavigation}>
                 Eligibility and alerts
               </a>
@@ -429,10 +700,77 @@ export function App() {
         </dialog>
       </header>
       <main className="rg-wrap rg-main" id="main-content">
+        {route.sample && exam && (
+          <aside className="rg-note" role="status">
+            <strong>Sample applicant · Synthetic data</strong> — For practice
+            only. No personal profile was used.{' '}
+            <button
+              className="rg-link"
+              onClick={() => {
+                setChecked(undefined);
+                go(exam, 'preflight', post);
+              }}
+            >
+              Start with a blank form
+            </button>
+          </aside>
+        )}
         {panel === '#vault' ? (
           <Vault />
         ) : panel === '#alerts' ? (
           <AlertPanel />
+        ) : route.verify ? (
+          <Verify />
+        ) : route.calendar ? (
+          <Calendar />
+        ) : route.invalid || (id && !exam) ? (
+          <section className="rg-panel rg-stack">
+            <h1>
+              {route.invalid
+                ? 'Invalid examination link'
+                : failure || 'Loading examination…'}
+            </h1>
+            {failure && (
+              <button className="rg-button" onClick={() => retry(attempt + 1)}>
+                Retry
+              </button>
+            )}
+            <button className="rg-link" onClick={catalog}>
+              All examinations
+            </button>
+          </section>
+        ) : exam && view === 'report' && !report && restored ? (
+          <ReportView
+            exam={exam}
+            post={post}
+            report={restored}
+            restored
+            onRecheck={() => go(exam, 'preflight', post)}
+            onPrepare={() =>
+              go(exam, 'kit', post, undefined, undefined, route.sample)
+            }
+          />
+        ) : exam && view === 'report' && !report ? (
+          <section className="rg-panel rg-stack">
+            <h1>Preflight report</h1>
+            <h2>{exam.title}</h2>
+            <p>
+              No matching results are available for this notice in this tab. Run
+              preflight to create a new report.
+            </p>
+            <button
+              className="rg-button"
+              onClick={() => go(exam, 'preflight', post)}
+            >
+              Start preflight
+            </button>
+            <button
+              className="rg-link"
+              onClick={() => go(exam, 'detail', post)}
+            >
+              Examination details
+            </button>
+          </section>
         ) : exam && session?.kit ? (
           <ExamReady
             key={exam.id + ':' + exam.version}
@@ -443,7 +781,7 @@ export function App() {
                 ? checked.report
                 : undefined
             }
-            onBack={() => setSession(undefined)}
+            onBack={() => go(exam, 'detail', post)}
             onUpdate={(next) => {
               setExam(next);
               setChecked(undefined);
@@ -451,33 +789,54 @@ export function App() {
                 session.post &&
                 !next.posts.some(({ code }) => code === session.post)
               )
-                setSession(undefined);
+                go(next);
             }}
           />
         ) : exam && session ? (
           <Preflight
             exam={exam}
-            {...session}
-            onExit={() => setSession(undefined)}
-            onReport={(report) =>
-              setChecked(
-                report ? { exam, post: session.post, report } : undefined,
-              )
+            key={JSON.stringify([exam.id, exam.version, post, route.sample])}
+            sample={route.sample}
+            autoRun={
+              route.sample &&
+              view === 'preflight' &&
+              history.state?.runOnce === true
             }
-            onPrepare={() => setSession({ post: session.post, kit: true })}
+            post={post}
+            report={view === 'report' ? report : undefined}
+            onExit={() => go(exam, 'detail', post)}
+            onReport={(value) => {
+              if (value) {
+                const key = crypto.randomUUID();
+                setChecked({ exam, post, report: value, key });
+                go(exam, 'report', post, key, value, route.sample);
+              } else {
+                setChecked(undefined);
+                go(exam, 'preflight', post, undefined, undefined, route.sample);
+              }
+            }}
+            onPrepare={() =>
+              go(exam, 'kit', post, undefined, undefined, route.sample)
+            }
           />
         ) : exam ? (
           <ExaminationDetail
             exam={exam}
+            initialPost={post}
             onBack={catalog}
+            onSample={(post) => {
+              setChecked(undefined);
+              go(exam, 'preflight', post, undefined, undefined, true, true);
+            }}
             onStart={(post) => {
               setChecked(undefined);
-              setSession({ post });
+              history.replaceState({ post }, '', location.href);
+              go(exam, 'preflight', post);
             }}
-            onPrepare={(post) => setSession({ post, kit: true })}
+            onPrepare={(post) => go(exam, 'kit', post)}
           />
         ) : (
-          <Catalog onOpen={setExam} />
+          <Catalog onOpen={(item) => go(item)} />
         )}
       </main>
     </>

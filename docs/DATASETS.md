@@ -26,7 +26,7 @@ bun run benchmark:extraction held-out datasets/notifications/sources.json datase
 [Twenty synthetic profiles](../datasets/synthetic-applicants/cases.json) have expected check outcomes for this illustrative scenario:
 
 - Applicants must be 18 through 30, inclusive, as of 1 January 2026. Age uses completed years. Missing birth dates require review.
-- A bachelor’s degree must be complete by 31 December 2026, inclusive. A declared diploma alone fails. A master’s degree without a bachelor’s record, an unknown bachelor’s completion date, or missing qualification information requires review.
+- A bachelor’s degree must be complete by 31 December 2026, inclusive. A declared diploma alone needs manual review. A master’s degree without a bachelor’s record, an unknown bachelor’s completion date, or missing qualification information requires review.
 - Category is fixture input. The illustrative scenario defines no category relaxations.
 
 These are test expectations exercised by the deterministic validation engine. They are independent of official notification data and extraction scores.

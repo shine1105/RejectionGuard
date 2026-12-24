@@ -288,3 +288,36 @@ export const ruleJsonSchema = z.toJSONSchema(ruleSchema);
 export const evidenceJsonSchema = z.toJSONSchema(evidenceSchema);
 export const notificationJsonSchema = z.toJSONSchema(notificationSchema);
 export const checkResultJsonSchema = z.toJSONSchema(checkResultSchema);
+
+export function publishedEvents(
+  examId: string,
+  n: Pick<Notification, 'rules' | 'title' | 'authority'>,
+) {
+  return n.rules.flatMap((r) => {
+    if (r.type !== 'date' || !r.verified || r.reviewStatus !== 'approved')
+      return [];
+    const entry = {
+      examId,
+      title: n.title,
+      authority: n.authority,
+      documentId: r.evidence.sourceDocumentId,
+      page: r.evidence.page,
+      quote: r.evidence.quote,
+      tentative: r.tentative,
+      reviewStatus: r.reviewStatus,
+    };
+    const window = /application window/i.test(r.event);
+    return [
+      { ...entry, kind: window ? 'application-open' : r.event, date: r.date },
+      ...(r.endDate
+        ? [
+            {
+              ...entry,
+              kind: window ? 'application-deadline' : r.event + ' ends',
+              date: r.endDate,
+            },
+          ]
+        : []),
+    ];
+  });
+}

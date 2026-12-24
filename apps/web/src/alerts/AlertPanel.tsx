@@ -14,7 +14,24 @@ import { validateApplication } from '@rejectionguard/validation-engine';
 import { examinations } from '../preflight/catalog';
 
 const accountKey = 'rg-alert-sync-key';
-const profileKey = 'rg-eligibility-profile';
+export const profileKey = 'rg-eligibility-profile';
+
+type LocalProfile = Profile & { serviceYears?: number };
+export function localProfile(): LocalProfile {
+  const saved = read(profileKey);
+  if (!saved || typeof saved !== 'object') return {};
+  const { serviceYears, ...base } = saved as Record<string, unknown>;
+  return {
+    ...profileSchema.safeParse(base).data,
+    serviceYears:
+      typeof serviceYears === 'number' &&
+      Number.isInteger(serviceYears) &&
+      serviceYears >= 0 &&
+      serviceYears <= 120
+        ? serviceYears
+        : undefined,
+  };
+}
 const watchKey = 'rg-watchlist';
 const base = '/api/v1/alerts';
 const empty: Preferences = {
@@ -137,16 +154,15 @@ function pushKey(text: string) {
 }
 
 export function AlertPanel() {
-  const [profile, setProfile] = useState<Profile>(
-    () => profileSchema.safeParse(read(profileKey)).data ?? {},
-  );
-  const [draft, setDraft] = useState<Profile>(profile);
+  const [profile, setProfile] = useState<LocalProfile>(localProfile);
+  const [draft, setDraft] = useState<LocalProfile>(profile);
   const [local, setLocal] = useState<Preferences>(
     () => preferencesSchema.safeParse(read(watchKey)).data ?? empty,
   );
   const [key, setKey] = useState(savedKey);
   const [enteredKey, setEnteredKey] = useState('');
   const [synced, setSynced] = useState<SyncState>();
+  const [syncEnabled, setSyncEnabled] = useState(false);
   const [publicKey, setPublicKey] = useState('');
   const [serverExams, setServerExams] = useState<Exam[]>([]);
   const [available, setAvailable] = useState(true);
@@ -167,7 +183,11 @@ export function AlertPanel() {
       });
     void request(base + '/config')
       .then((data) => {
-        const key = (data as { publicKey?: unknown } | undefined)?.publicKey;
+        const config = data as
+          | { publicKey?: unknown; syncEnabled?: unknown }
+          | undefined;
+        if (active) setSyncEnabled(config?.syncEnabled === true);
+        const key = config?.publicKey;
         if (active && typeof key === 'string') setPublicKey(key);
       })
       .catch(() => {});
@@ -186,7 +206,7 @@ export function AlertPanel() {
   }, []);
 
   useEffect(() => {
-    if (!key) return;
+    if (!key || !syncEnabled) return;
     let active = true;
     void request(base + '/preferences', key)
       .then((data) => {
@@ -201,7 +221,7 @@ export function AlertPanel() {
     return () => {
       active = false;
     };
-  }, [key]);
+  }, [key, syncEnabled]);
 
   function updateLocal(value: Preferences) {
     const preferences = { ...value, background: { enabled: false as const } };
@@ -216,7 +236,8 @@ export function AlertPanel() {
   function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     try {
-      const saved = profileSchema.parse(draft);
+      const { serviceYears, ...base } = draft;
+      const saved = { ...profileSchema.parse(base), serviceYears };
       write(profileKey, saved);
       setProfile(saved);
       setNotice('Profile saved in this browser.');
@@ -262,7 +283,10 @@ export function AlertPanel() {
       background === undefined
         ? synced.preferences.background
         : background
-          ? { enabled: true as const, profile }
+          ? {
+              enabled: true as const,
+              profile: profileSchema.strip().parse(profile),
+            }
           : { enabled: false as const };
     const candidate = syncSchema.safeParse({
       revision: synced.revision,
@@ -393,11 +417,30 @@ export function AlertPanel() {
               }
             >
               <option value="">Choose qualification</option>
-              <option value="secondary">Secondary</option>
-              <option value="higher secondary">Higher secondary</option>
+              <option value="secondary">10th</option>
+              <option value="higher secondary">12th</option>
+              <option value="diploma">Diploma</option>
               <option value="bachelor">Bachelor’s degree</option>
               <option value="master">Master’s degree</option>
+              <option value="doctorate">Doctorate</option>
             </select>
+          </label>
+          <label>
+            Completed years of qualifying service
+            <input
+              type="number"
+              min="0"
+              max="120"
+              step="1"
+              value={draft.serviceYears ?? ''}
+              onChange={(e) =>
+                setDraft({
+                  ...draft,
+                  serviceYears:
+                    e.target.value === '' ? undefined : Number(e.target.value),
+                })
+              }
+            />
           </label>
           <label>
             Completion date
@@ -528,164 +571,178 @@ export function AlertPanel() {
       </section>
       <section className="rg-panel rg-stack">
         <h2>Sync and notifications</h2>
-        <p className="rg-meta">
-          Create a sync key to share your watchlist and alert preferences
-          between devices. Keep the key private.
-        </p>
-        {key ? (
-          <>
-            <details className="rg-rule">
-              <summary>Show sync key</summary>
-              <input
-                aria-label="Sync key for another device"
-                readOnly
-                value={key}
-              />
-            </details>
-            <label className="rg-checkline">
-              <input
-                type="checkbox"
-                checked={local.deadlines}
-                onChange={(event) =>
-                  updateLocal({ ...local, deadlines: event.target.checked })
-                }
-              />
-              Deadline reminders
-            </label>
-            <label className="rg-checkline">
-              <input
-                type="checkbox"
-                checked={local.corrigenda}
-                onChange={(event) =>
-                  updateLocal({ ...local, corrigenda: event.target.checked })
-                }
-              />
-              Reviewed corrigendum alerts
-            </label>
-            <div className="rg-actions">
-              <button
-                className="rg-button secondary"
-                type="button"
-                disabled={busy || !synced}
-                onClick={() => void action(() => sync())}
-              >
-                Sync watchlist and settings
-              </button>
-              <button
-                className="rg-button secondary"
-                type="button"
-                disabled={busy}
-                onClick={() => void action(() => connect(key))}
-              >
-                Load synced settings
-              </button>
-              <button
-                className="rg-button secondary"
-                type="button"
-                disabled={busy || (!publicKey && !pushEnabled)}
-                onClick={() =>
-                  void action(pushEnabled ? disablePush : enablePush)
-                }
-              >
-                {pushEnabled ? 'Disable Web Push' : 'Enable Web Push'}
-              </button>
-              <button
-                className="rg-button secondary"
-                type="button"
-                disabled={busy}
-                onClick={() => {
-                  if (
-                    !window.confirm(
-                      'Delete the sync account and its subscriptions on all devices?',
-                    )
-                  )
-                    return;
-                  void action(async () => {
-                    await request(base + '/account', key, 'DELETE');
-                    write(accountKey, undefined);
-                    setKey('');
-                    setSynced(undefined);
-                    setNotice(
-                      'Sync account deleted. Your local profile and watchlist are still available.',
-                    );
-                  });
-                }}
-              >
-                Delete sync account
-              </button>
-            </div>
-            {!publicKey && (
-              <p className="rg-meta">Web Push is unavailable on this server.</p>
-            )}
-            <h3>Background matching</h3>
-            <p>
-              Enable this to share your saved birth date, category and
-              qualification details with the server for matching alerts.
-            </p>
-            <div>
-              <button
-                type="button"
-                className="rg-button secondary"
-                disabled={busy || !synced}
-                onClick={() =>
-                  void action(() =>
-                    sync(!synced?.preferences.background.enabled),
-                  )
-                }
-              >
-                {synced?.preferences.background.enabled
-                  ? 'Disable background matching'
-                  : 'Enable background matching'}
-              </button>
-            </div>
-          </>
+        {!syncEnabled ? (
+          <p>
+            Sync is unavailable. Your profile and watchlist can still be saved
+            on this device.
+          </p>
         ) : (
-          <div className="rg-stack">
-            <div>
-              <button
-                className="rg-button secondary"
-                type="button"
-                disabled={busy}
-                onClick={() =>
-                  void action(async () => {
-                    const fresh = (await request(
-                      base + '/account',
-                      '',
-                      'POST',
-                      {},
-                    )) as { key: string; state: SyncState };
-                    await connect(fresh.key, syncSchema.parse(fresh.state));
-                  })
-                }
-              >
-                Create sync key
-              </button>
-            </div>
-            <form
-              className="rg-actions"
-              onSubmit={(event) => {
-                event.preventDefault();
-                void action(() => connect(enteredKey.trim()));
-              }}
-            >
-              <label className="rg-field">
-                Existing sync key
-                <input
-                  type="password"
-                  autoComplete="off"
-                  value={enteredKey}
-                  onChange={(event) => setEnteredKey(event.target.value)}
-                />
-              </label>
-              <button
-                className="rg-button secondary self-end"
-                type="submit"
-                disabled={busy || !enteredKey.trim()}
-              >
-                Connect device
-              </button>
-            </form>
-          </div>
+          <>
+            <p className="rg-meta">
+              Create a sync key to share your watchlist and alert preferences
+              between devices. Keep the key private.
+            </p>
+            {key ? (
+              <>
+                <details className="rg-rule">
+                  <summary>Show sync key</summary>
+                  <input
+                    aria-label="Sync key for another device"
+                    readOnly
+                    value={key}
+                  />
+                </details>
+                <label className="rg-checkline">
+                  <input
+                    type="checkbox"
+                    checked={local.deadlines}
+                    onChange={(event) =>
+                      updateLocal({ ...local, deadlines: event.target.checked })
+                    }
+                  />
+                  Deadline reminders
+                </label>
+                <label className="rg-checkline">
+                  <input
+                    type="checkbox"
+                    checked={local.corrigenda}
+                    onChange={(event) =>
+                      updateLocal({
+                        ...local,
+                        corrigenda: event.target.checked,
+                      })
+                    }
+                  />
+                  Reviewed corrigendum alerts
+                </label>
+                <div className="rg-actions">
+                  <button
+                    className="rg-button secondary"
+                    type="button"
+                    disabled={busy || !synced}
+                    onClick={() => void action(() => sync())}
+                  >
+                    Sync watchlist and settings
+                  </button>
+                  <button
+                    className="rg-button secondary"
+                    type="button"
+                    disabled={busy}
+                    onClick={() => void action(() => connect(key))}
+                  >
+                    Load synced settings
+                  </button>
+                  <button
+                    className="rg-button secondary"
+                    type="button"
+                    disabled={busy || (!publicKey && !pushEnabled)}
+                    onClick={() =>
+                      void action(pushEnabled ? disablePush : enablePush)
+                    }
+                  >
+                    {pushEnabled ? 'Disable Web Push' : 'Enable Web Push'}
+                  </button>
+                  <button
+                    className="rg-button secondary"
+                    type="button"
+                    disabled={busy}
+                    onClick={() => {
+                      if (
+                        !window.confirm(
+                          'Delete the sync account and its subscriptions on all devices?',
+                        )
+                      )
+                        return;
+                      void action(async () => {
+                        await request(base + '/account', key, 'DELETE');
+                        write(accountKey, undefined);
+                        setKey('');
+                        setSynced(undefined);
+                        setNotice(
+                          'Sync account deleted. Your local profile and watchlist are still available.',
+                        );
+                      });
+                    }}
+                  >
+                    Delete sync account
+                  </button>
+                </div>
+                {!publicKey && (
+                  <p className="rg-meta">
+                    Web Push is unavailable on this server.
+                  </p>
+                )}
+                <h3>Background matching</h3>
+                <p>
+                  Enable this to share your saved birth date, category and
+                  qualification details with the server for matching alerts.
+                </p>
+                <div>
+                  <button
+                    type="button"
+                    className="rg-button secondary"
+                    disabled={busy || !synced}
+                    onClick={() =>
+                      void action(() =>
+                        sync(!synced?.preferences.background.enabled),
+                      )
+                    }
+                  >
+                    {synced?.preferences.background.enabled
+                      ? 'Disable background matching'
+                      : 'Enable background matching'}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <div className="rg-stack">
+                <div>
+                  <button
+                    className="rg-button secondary"
+                    type="button"
+                    disabled={busy}
+                    onClick={() =>
+                      void action(async () => {
+                        const fresh = (await request(
+                          base + '/account',
+                          '',
+                          'POST',
+                          {},
+                        )) as { key: string; state: SyncState };
+                        await connect(fresh.key, syncSchema.parse(fresh.state));
+                      })
+                    }
+                  >
+                    Create sync key
+                  </button>
+                </div>
+                <form
+                  className="rg-actions"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void action(() => connect(enteredKey.trim()));
+                  }}
+                >
+                  <label className="rg-field">
+                    Existing sync key
+                    <input
+                      type="password"
+                      autoComplete="off"
+                      value={enteredKey}
+                      onChange={(event) => setEnteredKey(event.target.value)}
+                    />
+                  </label>
+                  <button
+                    className="rg-button secondary self-end"
+                    type="submit"
+                    disabled={busy || !enteredKey.trim()}
+                  >
+                    Connect device
+                  </button>
+                </form>
+              </div>
+            )}
+          </>
         )}
         <p role="status">{notice}</p>
       </section>

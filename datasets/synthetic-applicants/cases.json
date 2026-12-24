@@ -209,7 +209,7 @@
       },
       "expected": {
         "age": "PASS",
-        "qualification": "FAIL"
+        "qualification": "REVIEW"
       },
       "rationale": "Only a diploma was declared."
     },
@@ -286,7 +286,7 @@
       },
       "expected": {
         "age": "FAIL",
-        "qualification": "FAIL"
+        "qualification": "REVIEW"
       },
       "rationale": "Exceeds the age limit and declared a diploma only."
     },
@@ -338,7 +338,7 @@
       },
       "expected": {
         "age": "REVIEW",
-        "qualification": "FAIL"
+        "qualification": "REVIEW"
       },
       "rationale": "Missing birth date and declared diploma only."
     }

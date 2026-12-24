@@ -39,10 +39,15 @@ export function createHttpHandler(webRoot?: string) {
             segment !== '..' &&
             !segment.startsWith('.'),
         );
-    if (pathname !== '/' && pathname !== '/alerts-sw.js' && !isAsset)
+    const spa =
+      pathname === '/how-we-verify' ||
+      pathname === '/calendar' ||
+      pathname === '/' ||
+      /^\/exams\/[^/]+(?:\/(?:preflight|report))?\/?$/u.test(pathname);
+    if (!spa && pathname !== '/alerts-sw.js' && !isAsset)
       return harden(new Response('Not found', { status: 404 }));
     const file = Bun.file(
-      resolve(webRoot, pathname === '/' ? 'index.html' : pathname.slice(1)),
+      resolve(webRoot, spa ? 'index.html' : pathname.slice(1)),
     );
     if (!(await file.exists()))
       return harden(new Response('Not found', { status: 404 }));

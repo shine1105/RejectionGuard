@@ -5,3 +5,6 @@ dist
 apps/web/public/local-runtime/
 test-results/
 playwright-report/
+
+.wrangler/
+.rejectionguard/

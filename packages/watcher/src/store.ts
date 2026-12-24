@@ -1,3 +1,4 @@
+import { pilot, isPilotEvidence } from './pilot';
 import { CompilationJobs, compilationMigration } from './compilation-jobs';
 import { migrateSqlite } from './migrations';
 import { Database } from 'bun:sqlite';
@@ -217,11 +218,6 @@ export class WatcherStore {
     error?: string,
   ) {
     const discovery = discoverySchema.parse(raw);
-    const url = officialUrl(
-      discovery.authority,
-      discovery.sourceUrl,
-      true,
-    ).href;
     if (
       bytes.length > 25 * 1024 * 1024 ||
       new TextDecoder().decode(bytes.subarray(0, 5)) !== '%PDF-'
@@ -229,6 +225,14 @@ export class WatcherStore {
       throw new Error('Expected a PDF up to 25 MiB.');
     const hash = sha256(bytes);
     const id = `${discovery.authority.toLowerCase()}-${hash}`;
+    const url =
+      discovery.authority === 'UPSC' &&
+      id === pilot.gazette &&
+      discovery.sourceUrl === pilot.gazetteUrl &&
+      discovery.examKey === pilot.key &&
+      discovery.classification === 'other'
+        ? pilot.gazetteUrl
+        : officialUrl(discovery.authority, discovery.sourceUrl, true).href;
     const parsed = pageSchema.parse(pages);
     const calendar = z.array(eventSchema).parse(events);
     return this.atomic(() => {
@@ -463,11 +467,12 @@ export class WatcherStore {
             : source.parent === exam);
         if (
           !source ||
-          !applicable ||
-          (sourceId !== doc.id &&
-            !current?.rules.some(
-              (entry) => entry.evidence.sourceDocumentId === sourceId,
-            ))
+          (!isPilotEvidence(base, source) &&
+            (!applicable ||
+              (sourceId !== doc.id &&
+                !current?.rules.some(
+                  (entry) => entry.evidence.sourceDocumentId === sourceId,
+                ))))
         )
           throw new Error(
             'Evidence must come from the publication document or the previously published snapshot.',

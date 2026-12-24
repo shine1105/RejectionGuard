@@ -20,6 +20,10 @@ Scope covers browser document handling, public-notice downloads, reviewed public
 | Synchronized preferences and push subscription | Optional alert database. The derived eligibility fields are stored only after explicit background consent. Disabling background matching clears the synced profile. Deleting the sync account removes its server preferences, subscriptions and delivery history. Backup retention depends on the operator. |
 | Public notices and reviewed rules              | Separate watcher SQLite file, including hashes and publication history.                                                                                                                                                                                                                                     |
 
+### Preflight navigation
+
+Browser history keeps the public exam and post references, notice version and individual check outcomes for report refresh. Browsers may retain this history across restarts. Clear history on a shared device. The URL only contains the exam identifier and screen. Applicant fields, files, personalized messages and checklist ticks are excluded from history. Refreshing restores a labelled summary only when the notice version and post still match. A copied report link cannot recreate results in another tab.
+
 ## Release limitations
 
 - Web Push delivery through a real browser provider, external TLS and cloud capacity still require environment-specific verification.

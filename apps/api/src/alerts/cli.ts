@@ -14,7 +14,7 @@ async function main() {
   }
   if (command !== 'serve' && command !== 'deliver')
     throw new Error('Use serve, deliver, or keys.');
-  if (process.env.ALERTS_SYNC_ENABLED === 'false') {
+  if (process.env.ALERTS_SYNC_ENABLED !== 'true') {
     throw new Error('Alert synchronization and delivery are disabled.');
   }
   const details = vapid();

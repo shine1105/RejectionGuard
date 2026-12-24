@@ -8,10 +8,12 @@
     "packages/*"
   ],
   "scripts": {
-    "dev:api": "bun --env-file=.env --hot apps/api/src/index.ts",
+    "d1:export": "bun scripts/d1-export.ts",
+    "pages:build": "bun run build && bun build apps/api/src/pages.ts --target=browser --outfile=apps/web/dist/_worker.js && cp deploy/cloudflare/_headers deploy/cloudflare/_routes.json apps/web/dist/",
+    "dev:api": "bun --hot apps/api/src/index.ts",
     "dev:web": "node node_modules/vite/bin/vite.js --config apps/web/vite.config.ts",
     "build": "node node_modules/vite/bin/vite.js build --config apps/web/vite.config.ts",
-    "typecheck": "tsc -p apps/api && tsc -p apps/web && tsc -p packages/rule-schema && tsc -p packages/extraction-benchmark && tsc -p packages/rule-compiler && tsc -p packages/validation-engine && tsc -p packages/name-match && tsc -p packages/doc-reader && tsc -p packages/image-checker && tsc -p packages/watcher && tsc -p packages/alerts && tsc -p scripts",
+    "typecheck": "tsc -p apps/api && tsc -p apps/web && tsc -p packages/rule-schema && tsc -p packages/extraction-benchmark && tsc -p packages/rule-compiler && tsc -p packages/validation-engine && tsc -p packages/name-match && tsc -p packages/doc-reader && tsc -p packages/image-checker && tsc -p packages/watcher && tsc -p packages/alerts && tsc -p scripts && tsc -p tests",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -22,6 +24,7 @@
     "compile:gemini": "LLM_PROVIDER=gemini LLM_MODEL=gemini-3.5-flash-lite bun packages/rule-compiler/src/cli.ts",
     "watch:compile": "bun packages/watcher/src/compiler-cli.ts",
     "watch:compile:gemini": "bun packages/watcher/src/compiler-cli.ts once --gemini",
+    "pilot:review": "WATCHER_DB_PATH=.rejectionguard/phase-b-cbi.sqlite bun run watch:review",
     "watch:review": "bun packages/watcher/src/review-cli.ts",
     "watch:poll": "bun packages/watcher/src/cli.ts poll",
     "watch:serve": "bun packages/watcher/src/cli.ts serve",
@@ -31,9 +34,13 @@
     "alerts:keys": "bun apps/api/src/alerts/cli.ts keys",
     "db:migrate": "bun scripts/migrate.ts",
     "demo:seed": "bun scripts/seed.ts",
-    "benchmark:smoke": "bun scripts/evaluate.ts"
+    "benchmark:smoke": "bun scripts/evaluate.ts",
+    "dev": "bun scripts/dev.ts",
+    "test": "bun test ./apps ./packages ./tests",
+    "test:browser": "node node_modules/playwright/cli.js test"
   },
   "devDependencies": {
+    "@playwright/test": "1.58.2",
     "@types/bun": "1.2.18",
     "eslint": "9.39.2",
     "prettier": "3.7.4",

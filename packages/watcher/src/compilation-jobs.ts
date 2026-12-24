@@ -103,7 +103,15 @@ export class CompilationJobs {
         RETURNING id, document_id
       `,
           )
-          .get(token, now + leaseMs, configKey, maxAttempts, now, now, Number(skipReadyDocuments));
+          .get(
+            token,
+            now + leaseMs,
+            configKey,
+            maxAttempts,
+            now,
+            now,
+            Number(skipReadyDocuments),
+          );
         if (row) lease = { id: row.id, documentId: row.document_id, token };
       })
       .immediate();

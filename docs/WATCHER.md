@@ -48,7 +48,7 @@ Provide `documentId`, `baseVersion`, `posts`, and the complete effective `rules`
 
 The API serves published snapshots at `/api/v1/exams` and `/api/v1/exams/:id`, with `/posts`, `/rules`, and `/changes` suffixes. The ID is the base watcher document ID returned in `examId`. The authorities endpoint is `/api/v1/authorities`. Resolve retained evidence IDs to the original PDF at `/api/v1/documents/:id`. `/api/v1/calendar` returns pending date candidates with a PDF URL, page and quotation. The calendar covers explicitly labeled date patterns, gives date-level evidence, and retains separate events from different notices and amendments. Review the published snapshot and official notice before applying those dates to a decision.
 
-In the web catalog, choose **Load published examinations** to request reviewed snapshots from the running API. Opening a notice resolves each evidence document independently. The wizard pins the selected version and post through report generation and rechecks. Reopen the catalog and load again to see newer publications. The report retains a coverage review because the publication contract does not attest to completeness. The archived SSC snapshot remains available offline.
+The web catalog automatically requests reviewed snapshots from the running API. Opening a notice resolves each evidence document independently. The wizard pins the selected version and post through report generation and rechecks. Reopen the catalog to see newer publications. The report retains a coverage review because the publication contract does not attest to completeness. The archived SSC snapshot remains available offline.
 
 ## Durable compilation and local review
 

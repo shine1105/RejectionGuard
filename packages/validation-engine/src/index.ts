@@ -126,6 +126,36 @@ function evaluateRule(
         conflicts,
         context.certificateAsOf,
       );
+    case 'experience': {
+      const conditions = result(
+        rule,
+        'REVIEW',
+        'SERVICE_CONDITIONS',
+        'Check which periods count and confirm the other service conditions in the notice.',
+      );
+      if (rule.minMonths === undefined) return conditions;
+      const records =
+        applicant.service?.filter((entry) => entry.ruleId === rule.id) ?? [];
+      const months = records.length === 1 ? records[0].months : undefined;
+      const cutoff = rule.completedBy ? ' by ' + rule.completedBy : '';
+      const duration =
+        months === undefined
+          ? result(
+              rule,
+              'REVIEW',
+              'SERVICE_MISSING',
+              'Enter your completed years and months of qualifying service' +
+                cutoff +
+                '.',
+            )
+          : result(
+              rule,
+              months >= rule.minMonths ? 'PASS' : 'FAIL',
+              months >= rule.minMonths ? 'SERVICE_MET' : 'SERVICE_SHORT',
+              `You reported ${months} months of service${cutoff}. The minimum is ${rule.minMonths} months.`,
+            );
+      return [duration, conditions];
+    }
     case 'qualification':
       return checkQualification(rule, applicant);
     case 'certificate':
@@ -194,7 +224,7 @@ export function validateApplication(input: {
       status: 'REVIEW',
       reasonCode: 'REQUIREMENTS_INCOMPLETE',
       message:
-        'Confirm the reviewed rule set covers all requirements for this application.',
+        'Some requirements need your judgement. Read the full notice and any updates before submitting.',
     });
   }
 
@@ -212,4 +242,5 @@ export function validateApplication(input: {
   return { results, summary, status };
 }
 
+export { educationLevel, educationLevels } from './credentials';
 export { deadlineKey } from './deadline';

@@ -102,6 +102,10 @@ async function generateCandidates(
   for (let index = 0; index < pages.length; index += 2) {
     const batch = pages.slice(index, index + 3);
     if (!batch.some(({ text }) => text.trim())) continue;
+    // Local CPU inference can exceed the hosted timeout on dense notice pages.
+    const timeout = AbortSignal.timeout(
+      configuration.provider === 'ollama' ? 240_000 : 90_000,
+    );
     const { output } = await generateText({
       model: configuration.model,
       system,
@@ -110,9 +114,7 @@ async function generateCandidates(
       maxOutputTokens: 6000,
       temperature: 0,
       maxRetries: 2,
-      abortSignal: signal
-        ? AbortSignal.any([signal, AbortSignal.timeout(90_000)])
-        : AbortSignal.timeout(90_000),
+      abortSignal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     });
     candidates.push(...output.candidates);
     if (index + 3 >= pages.length) break;

@@ -1,5 +1,5 @@
 import { notificationSchema } from '@rejectionguard/rule-schema';
-import type { Examination } from './catalog';
+import { examinations, type Examination } from './catalog';
 
 function record(value: unknown): Record<string, unknown> {
   if (typeof value !== 'object' || value === null || Array.isArray(value))
@@ -7,7 +7,10 @@ function record(value: unknown): Record<string, unknown> {
   return value as Record<string, unknown>;
 }
 
-async function publicJson(path: string, signal: AbortSignal): Promise<unknown> {
+export async function publicJson(
+  path: string,
+  signal: AbortSignal,
+): Promise<unknown> {
   const response = await fetch('/api/v1/' + path, {
     signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]),
     cache: 'no-store',
@@ -23,7 +26,7 @@ export async function loadPublished(
   const payload = await publicJson('exams', signal);
   if (!Array.isArray(payload)) throw new Error('Invalid examination list.');
   const ids = new Set<string>();
-  return payload.map((item: unknown) => {
+  const entries = payload.map((item: unknown) => {
     const { examId, notification } = record(item);
     const snapshot = notificationSchema.parse(notification);
     const posts = new Set(snapshot.posts.map(({ code }) => code));
@@ -59,6 +62,33 @@ export async function loadPublished(
       requirementsComplete: false,
     };
   });
+  return assignSlugs(entries);
+}
+
+export function assignSlugs(entries: Examination[]) {
+  const reserved = new Set(
+    [...examinations, ...entries].flatMap((e) => [e.id, e.slug]),
+  );
+  const keys = entries.map((e) =>
+    e.code
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, ''),
+  );
+  const counts = new Map<string, number>();
+  for (const key of keys) counts.set(key, (counts.get(key) ?? 0) + 1);
+  return entries.map((e, i) => {
+    const key = keys[i];
+    const slug =
+      key && counts.get(key) === 1 && !reserved.has(key) ? key : e.id;
+    return { ...e, slug };
+  });
+}
+export function examPath(exam: Examination) {
+  return '/exams/' + encodeURIComponent(exam.slug ?? exam.id);
+}
+export function matchesRoute(exam: Examination, id: string) {
+  return exam.id === id || exam.slug === id;
 }
 
 export async function resolveEvidence(exam: Examination, signal: AbortSignal) {

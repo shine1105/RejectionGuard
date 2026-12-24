@@ -8,3 +8,7 @@ dist/
 apps/web/public/local-runtime/
 playwright-report/
 test-results/
+
+.wrangler/
+.dev.vars*
+wrangler.production.toml
